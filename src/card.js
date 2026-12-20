@@ -1,5 +1,6 @@
 import { CARDS, I18N, inPreview, loadLang, loadLangList, pickLang, tt } from "./i18n.js";
 import { GRN, PK, packOverlay, packSvg } from "./pack.js";
+import { stdId } from "./profiles.js";
 import { ST } from "./state.js";
 import { CSS } from "./styles.js";
 import { canon, clamp, fitLabel, fmt, fmtW, grpOrder, html, num, socColor } from "./util.js";
@@ -131,7 +132,7 @@ export class JkBatteryCard extends HTMLElement {
   }
 
   _id(b, key, domain = "sensor") {
-    return (b.entities && b.entities[key]) || `${domain}.${b.entity_base}_${key}`;
+    return (b.entities && b.entities[key]) || stdId(b, key, domain);
   }
   _set2(el, t) {
     if (el && el.textContent !== t) el.textContent = t;
@@ -451,7 +452,8 @@ export class JkBatteryCard extends HTMLElement {
       const valid = cells.filter((x) => !isNaN(x)),
         mx = isNaN(g("max_cell_voltage")) ? Math.max(...valid) : g("max_cell_voltage"),
         mn = isNaN(g("min_cell_voltage")) ? Math.min(...valid) : g("min_cell_voltage");
-      const balS = S("balancer_bitmask") || S("balancing"),
+      const balF = S("balancer_flag", "binary_sensor"),
+        balS = S("balancer_bitmask") || S("balancing"),
         er = S("errors"),
         t = (k) => {
           const s = S(k);
@@ -481,7 +483,13 @@ export class JkBatteryCard extends HTMLElement {
         cells,
         res,
         resUnit: rsS && rsS.attributes && rsS.attributes.unit_of_measurement,
-        balMask: balS && !isNaN(parseInt(balS.state)) ? parseInt(balS.state) : 0,
+        // the bitmask of the balancing cells; an integration that only says "balancing on / off" balances the highest and the lowest cell
+        balMask:
+          balS && !isNaN(parseInt(balS.state))
+            ? parseInt(balS.state)
+            : balF && balF.state === "on" && g("max_voltage_cell") > 0 && g("min_voltage_cell") > 0
+              ? (1 << (g("max_voltage_cell") - 1)) | (1 << (g("min_voltage_cell") - 1))
+              : 0,
         temps: Array.from({ length: this._tOf(b) }, (_, i) => g(`temperature_sensor_${i + 1}`)),
         mos: g("power_tube_temperature"),
         state: off ? "offline" : I > 0.3 ? "charging" : I < -0.3 ? "discharging" : "idle",
@@ -491,7 +499,11 @@ export class JkBatteryCard extends HTMLElement {
         hw: t("hardware_version"),
         swv: t("software_version"),
         rt: t("total_runtime_formatted"),
-        err: t("errors"),
+        // other integrations report "No BMS alarms" / "OK" as the text of the alarm sensor: that is no alarm
+        err: (() => {
+          const e = t("errors");
+          return /^(no\s+(bms\s+)?(alarms?|errors?|faults?)|ok|normal|none)$/i.test(e.trim()) ? "" : e;
+        })(),
         cs: t("charge_status"),
         op: t("operation_status"),
         dsp: (() => {

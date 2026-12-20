@@ -138,6 +138,13 @@ export function discoverBatteries(hass) {
     const fn = (hass.states[id].attributes || {}).friendly_name || "";
     out.push({ name: fn.replace(/\s*cell voltage 1$/i, "").trim() || m[1], entity_base: m[1] });
   });
+  // the JK-BMS RS485 add-on (MQTT): sensor.<base>_cell_1_volt
+  Object.keys(hass.states).forEach((id) => {
+    const m = id.match(/^sensor\.(.+)_cell_1_volt$/);
+    if (!m || out.some((x) => x.entity_base === m[1])) return;
+    const fn = (hass.states[id].attributes || {}).friendly_name || "";
+    out.push({ name: fn.replace(/\s*cell_1_volt$/i, "").trim() || m[1], entity_base: m[1], integration: "jkbms-rs485" });
+  });
   return out.sort((a, b) => a.entity_base.localeCompare(b.entity_base));
 }
 export function discoverVictron(hass) {

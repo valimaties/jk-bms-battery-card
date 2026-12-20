@@ -74,6 +74,7 @@
   "ed_name": "Anzeigename",
   "ed_name_ph": "z. B. Alte Batterie",
   "ed_entity": "JK-BMS-Entität",
+  "ed_integration": "Integration",
   "ed_choose": "– Batterie wählen –",
   "ed_cell1": "Position von Zelle 1",
   "pos_tl": "oben links",

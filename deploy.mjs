@@ -1,23 +1,9 @@
-// Builds the card and copies it into a Home Assistant config folder for testing.
-// Usage: npm run deploy -- "\homeassistant.local\config"   (or set HA_CONFIG, e.g. a Samba share or a mounted /config)
+// Builds the card into dist/ for testing: copy dist/jk-bms-battery-card.js into the Home Assistant config by hand
+// (to /config/www/community/jk-bms-battery-card/) and use the resource URL printed here.
+// Usage: npm run deploy
 import { execSync } from "node:child_process";
-import { cpSync, existsSync, mkdirSync, rmSync } from "node:fs";
-import { join } from "node:path";
-
-const config = process.argv[2] || process.env.HA_CONFIG;
-if (!config) {
-  console.error('Give the Home Assistant config folder: npm run deploy -- "\\homeassistant.localconfig"');
-  process.exit(1);
-}
-if (!existsSync(config)) {
-  console.error(`Not reachable: ${config}`);
-  process.exit(1);
-}
 
 execSync("node build.mjs", { stdio: "inherit" });
-const target = join(config, "www", "community", "jk-bms-battery-card");
-mkdirSync(target, { recursive: true });
-rmSync(join(target, "translations"), { recursive: true, force: true }); // left over from older versions
-cpSync("dist/jk-bms-battery-card.js", join(target, "jk-bms-battery-card.js"));
-console.log(`Copied to ${target}`);
-console.log("Resource URL: /local/community/jk-bms-battery-card/jk-bms-battery-card.js?v=" + Date.now());
+console.log("\nBuilt: dist/jk-bms-battery-card.js");
+console.log("Copy it to /config/www/community/jk-bms-battery-card/ in Home Assistant, then use the resource URL:");
+console.log("/local/community/jk-bms-battery-card/jk-bms-battery-card.js?v=" + Date.now());

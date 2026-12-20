@@ -17,6 +17,8 @@ Balancing: the highest cell gives to the lowest one and the two are joined by a 
 ## What's new in 1.0.4
 
 - **Automatic unit conversion**: an entity that reports millivolts, kilowatts, milliamps and the like (`mV`, `kV`, `mA`, `kW`, `mW`, `MW`, `mAh`) is converted by its `unit_of_measurement` to the V, A, W and Ah the card shows. Useful with other integrations (for example Gobel Battery Monitor) mapped through `batteries[].entities`, no helper sensors needed.
+- **Other integrations**: each battery has an *Integration* option. Besides the default ESPHome one ([syssi/esphome-jk-bms](https://github.com/syssi/esphome-jk-bms)) there is [jean-luc1203/jkbms-rs485-addon](https://github.com/jean-luc1203/jkbms-rs485-addon) (JK-BMS over RS485 / Modbus with MQTT): set `integration: jkbms-rs485` and the `entity_base` of its entities (for example `bms_1_bms` for `sensor.bms_1_bms_cell_1_volt`) and the card finds the sensors by itself. Entities that you map by hand in `entities` still win.
+- **"No BMS alarms" is no alarm**: the texts *No BMS alarms*, *OK*, *Normal* and *None* of the alarm sensor are no longer shown as an alarm.
 
 ## What's new in 1.0.3
 
@@ -237,7 +239,7 @@ The source is split into modules in `src/` (styles, translations, Victron discov
 npm install
 npm run build        # dist/jk-bms-battery-card.js (dist/ is committed: always rebuild before committing)
 npm run watch        # rebuild on every change
-npm run deploy -- "\\homeassistant.local\config"   # build + copy to a Home Assistant /config (Samba share) for testing
+npm run deploy                                 # build into dist/ and print the resource URL (copy the file into Home Assistant by hand)
 ```
 
 Releases: publish a GitHub release (tag `v1.2.3`); the workflow builds with that version and attaches `jk-bms-battery-card.js`.
