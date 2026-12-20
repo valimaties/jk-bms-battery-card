@@ -14,6 +14,10 @@ Balancing: the highest cell gives to the lowest one and the two are joined by a 
 
 <p align="center"><img src="docs/balancing.gif" alt="Balancing between several pairs of cells" width="720"></p>
 
+## What's new in 1.0.4
+
+- **Automatic unit conversion**: an entity that reports millivolts, kilowatts, milliamps and the like (`mV`, `kV`, `mA`, `kW`, `mW`, `MW`, `mAh`) is converted by its `unit_of_measurement` to the V, A, W and Ah the card shows. Useful with other integrations (for example Gobel Battery Monitor) mapped through `batteries[].entities`, no helper sensors needed.
+
 ## What's new in 1.0.3
 
 - **Screen-only mode**: the card can show nothing but the JK display, with the main screen, the cells screen, or both one under the other (see *Screen-only mode*).

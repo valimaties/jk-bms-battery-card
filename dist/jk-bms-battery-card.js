@@ -1,6 +1,6 @@
 (() => {
   // src/version.js
-  var VERSION = true ? "1.0.3" : "dev";
+  var VERSION = true ? "1.0.4" : "dev";
 
   // src/state.js
   var ST = { lang: "en", editing: 0, langList: null };
@@ -4393,10 +4393,13 @@
 
   // src/util.js
   var clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  var UNIT_SCALE = { mV: 1e-3, kV: 1e3, mA: 1e-3, kA: 1e3, mW: 1e-3, kW: 1e3, MW: 1e6, mAh: 1e-3 };
   var num = (s) => {
     if (!s) return NaN;
     const v = parseFloat(s.state);
-    return isNaN(v) ? NaN : v;
+    if (isNaN(v)) return NaN;
+    const k = UNIT_SCALE[s.attributes && s.attributes.unit_of_measurement];
+    return k ? v * k : v;
   };
   var fmt = (v, d = 1) => isNaN(v) ? "\u2013" : v.toFixed(d);
   var fmtW = (w) => isNaN(w) ? "\u2013" : Math.abs(w) >= 1e3 ? (w / 1e3).toFixed(2) + " kW" : Math.round(w) + " W";

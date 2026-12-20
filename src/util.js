@@ -1,9 +1,13 @@
 export const NS = "http://www.w3.org/2000/svg";
 export const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+// the card works in V, A, W and Ah: an entity that reports a prefixed unit (mV, kW, mA ...) is converted by its unit_of_measurement
+const UNIT_SCALE = { mV: 0.001, kV: 1000, mA: 0.001, kA: 1000, mW: 0.001, kW: 1000, MW: 1e6, mAh: 0.001 };
 export const num = (s) => {
   if (!s) return NaN;
   const v = parseFloat(s.state);
-  return isNaN(v) ? NaN : v;
+  if (isNaN(v)) return NaN;
+  const k = UNIT_SCALE[s.attributes && s.attributes.unit_of_measurement];
+  return k ? v * k : v;
 };
 export const fmt = (v, d = 1) => (isNaN(v) ? "–" : v.toFixed(d));
 export const fmtW = (w) =>
