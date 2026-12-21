@@ -113,6 +113,13 @@ export class JkBatteryCard extends HTMLElement {
   }
   _wake() {
     if (this._built && this._hass) this._update();
+    // back in view (a rotated screen can hide the card for a moment): the animation loops stopped while it was hidden start again, even
+    // when nothing changed in the data and _update() returned early
+    if (this._built && this._shown) {
+      this._zapKick();
+      this._elKick();
+      this._ringTick();
+    }
   }
   disconnectedCallback() {
     CARDS.delete(this);

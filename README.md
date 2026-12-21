@@ -19,6 +19,8 @@ Balancing: the highest cell gives to the lowest one and the two are joined by a 
 - **Automatic unit conversion**: an entity that reports millivolts, kilowatts, milliamps and the like (`mV`, `kV`, `mA`, `kW`, `mW`, `MW`, `mAh`) is converted by its `unit_of_measurement` to the V, A, W and Ah the card shows. Useful with other integrations (for example Gobel Battery Monitor) mapped through `batteries[].entities`, no helper sensors needed.
 - **Other integrations**: each battery has an *Integration* option. Besides the default ESPHome one ([syssi/esphome-jk-bms](https://github.com/syssi/esphome-jk-bms)) there is [jean-luc1203/jkbms-rs485-addon](https://github.com/jean-luc1203/jkbms-rs485-addon) (JK-BMS over RS485 / Modbus with MQTT): set `integration: jkbms-rs485` and the `entity_base` of its entities (for example `bms_1_bms` for `sensor.bms_1_bms_cell_1_volt`) and the card finds the sensors by itself. Entities that you map by hand in `entities` still win.
 - **"No BMS alarms" is no alarm**: the texts *No BMS alarms*, *OK*, *Normal* and *None* of the alarm sensor are no longer shown as an alarm.
+- **Cleaner look**: without a `title` the card shows no title bar and no background of its own, with the same spacing on all sides; the battery and Victron boxes have a light outline and the same corner radius, and the cells have no frame around them.
+- **Animations restart after the card was hidden**: after a screen rotation (or any moment the card was out of view) the electrons, the balancing lightning and the display ring start again even if the values did not change.
 
 ## What's new in 1.0.3
 

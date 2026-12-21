@@ -4731,6 +4731,11 @@
     }
     _wake() {
       if (this._built && this._hass) this._update();
+      if (this._built && this._shown) {
+        this._zapKick();
+        this._elKick();
+        this._ringTick();
+      }
     }
     disconnectedCallback() {
       CARDS.delete(this);
