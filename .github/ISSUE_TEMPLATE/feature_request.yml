@@ -1,0 +1,41 @@
+name: Feature request
+description: A new function, option or a change of the look
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the idea. The card is distributed "as is", without a promise of support or of a date, but every request is read.
+        If something that should work does not, use the **Bug report** form instead.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What you want to do
+      description: The situation or the problem, not only the solution.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What you would like the card to do
+      description: How it should look or work. A sketch or a screenshot helps.
+  - type: dropdown
+    id: integration
+    attributes:
+      label: Integration involved, if any
+      options:
+        - ESPHome (syssi/esphome-jk-bms)
+        - JK-BMS RS485 add-on (jean-luc1203)
+        - Another integration (name it below)
+        - None, it is about the card itself
+  - type: textarea
+    id: entities
+    attributes:
+      label: Entities or units (for a new integration)
+      description: For a new integration, the entity IDs with a unit and an example value (Developer tools, States). IDs only, no private data.
+  - type: textarea
+    id: alt
+    attributes:
+      label: What you do now instead
+      description: A workaround you use today, if any.
