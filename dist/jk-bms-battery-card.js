@@ -1,6 +1,6 @@
 (() => {
   // src/version.js
-  var VERSION = true ? "1.0.3" : "dev";
+  var VERSION = true ? "1.0.4" : "dev";
 
   // src/state.js
   var ST = { lang: "en", editing: 0, langList: null };
@@ -82,6 +82,7 @@
     ed_name: "Anzeigename",
     ed_name_ph: "z. B. Alte Batterie",
     ed_entity: "JK-BMS-Entit\xE4t",
+    ed_integration: "Integration",
     ed_choose: "\u2013 Batterie w\xE4hlen \u2013",
     ed_cell1: "Position von Zelle 1",
     pos_tl: "oben links",
@@ -284,6 +285,7 @@
     ed_name: "Display name",
     ed_name_ph: "e.g. Old battery",
     ed_entity: "JK-BMS entity",
+    ed_integration: "Integration",
     ed_choose: "\u2013 choose battery \u2013",
     ed_cell1: "Cell 1 position",
     pos_tl: "top-left",
@@ -486,6 +488,7 @@
     ed_name: "Nombre mostrado",
     ed_name_ph: "p. ej. Bater\xEDa antigua",
     ed_entity: "Entidad JK-BMS",
+    ed_integration: "Integraci\xF3n",
     ed_choose: "\u2013 elegir bater\xEDa \u2013",
     ed_cell1: "Posici\xF3n de la celda 1",
     pos_tl: "arriba-izquierda",
@@ -688,6 +691,7 @@
     ed_name: "Nom affich\xE9",
     ed_name_ph: "ex. Ancienne batterie",
     ed_entity: "Entit\xE9 JK-BMS",
+    ed_integration: "Int\xE9gration",
     ed_choose: "\u2013 choisir la batterie \u2013",
     ed_cell1: "Position de la cellule 1",
     pos_tl: "haut-gauche",
@@ -890,6 +894,7 @@
     ed_name: "Nome visualizzato",
     ed_name_ph: "es. Batteria vecchia",
     ed_entity: "Entit\xE0 JK-BMS",
+    ed_integration: "Integrazione",
     ed_choose: "\u2013 scegli la batteria \u2013",
     ed_cell1: "Posizione della cella 1",
     pos_tl: "in alto a sinistra",
@@ -1092,6 +1097,7 @@
     ed_name: "Nume afi\u0219at",
     ed_name_ph: "ex. Bat. Old",
     ed_entity: "Entitate JK-BMS",
+    ed_integration: "Integrare",
     ed_choose: "\u2013 alege bateria \u2013",
     ed_cell1: "Pozi\u021Bia celulei 1",
     pos_tl: "sus-st\xE2nga",
@@ -1626,6 +1632,48 @@
     </g>
     <g class="mks">${marks}</g>
   </svg>`;
+  }
+
+  // src/profiles.js
+  var RS485 = {
+    total_voltage: ["sensor", "tension_totale_volt"],
+    current: ["sensor", "courant_total"],
+    power: ["sensor", "puissance_totale"],
+    state_of_charge: ["sensor", "soc_pourcentage"],
+    state_of_health: ["sensor", "soh_pourcentage"],
+    capacity_remaining: ["sensor", "capacite_restante_ah"],
+    total_battery_capacity: ["number", "total_battery_capacity_ah"],
+    charging_cycles: ["sensor", "nombre_cycle"],
+    max_cell_voltage: ["sensor", "cell_voltage_max_value"],
+    min_cell_voltage: ["sensor", "cell_voltage_min_value"],
+    max_voltage_cell: ["sensor", "cell_voltage_max_number"],
+    min_voltage_cell: ["sensor", "cell_voltage_min_number"],
+    delta_cell_voltage: ["sensor", "cell_voltage_delta"],
+    average_cell_voltage: ["sensor", "cell_voltage_average"],
+    balancing_current: ["sensor", "balance_courant"],
+    balancer_flag: ["binary_sensor", "balance_action"],
+    power_tube_temperature: ["sensor", "mos_temp"],
+    errors: ["sensor", "1_alarm_status"],
+    hardware_version: ["sensor", "fw"],
+    software_version: ["sensor", "sw"],
+    total_runtime_formatted: ["sensor", "total_runtime_formatted"],
+    charge_status: ["sensor", "charge_status_text"],
+    balance_starting_voltage: ["number", "balance_starting_voltage"],
+    balance_trigger_voltage: ["number", "balance_trigger_voltage"],
+    charging: ["switch", "charging_switch"],
+    discharging: ["switch", "discharging_switch"],
+    balancer: ["switch", "balance_switch"],
+    display_always_on: ["switch", "display_always_on_switch"]
+  };
+  var rs485 = (key) => {
+    const m = String(key).match(/^(cell_voltage|cell_resistance|temperature_sensor)_(\d+)$/);
+    if (m) return ["sensor", m[1] === "cell_voltage" ? `cell_${m[2]}_volt` : m[1] === "cell_resistance" ? `cell_${m[2]}_ohm` : `sonde_${m[2]}_temp`];
+    return RS485[key];
+  };
+  var INTEGRATIONS = { esphome: "ESPHome (syssi)", "jkbms-rs485": "JK-BMS RS485 (jean-luc1203)" };
+  function stdId(b, key, domain = "sensor") {
+    const p = b.integration === "jkbms-rs485" ? rs485(key) : null;
+    return p ? `${p[0]}.${b.entity_base}_${p[1]}` : `${domain}.${b.entity_base}_${key}`;
   }
 
   // src/styles.js
@@ -2788,6 +2836,9 @@
   }
   ha-card {
     background: var(--ha-card-background, var(--card-background-color, #1d1f23));
+    border: 1px solid rgba(127, 127, 127, 0.38);
+    box-shadow: none;
+    border-radius: 18px;
     color: var(--txt);
   }
   .hdr {
@@ -2930,11 +2981,23 @@
   .hdr .logo b {
     font-size: 18px;
   }
+  ha-card.notitle {
+    background: none;
+    border: none;
+    border-radius: 0;
+    overflow: visible;
+  }
+  ha-card.notitle .main {
+    padding: 0;
+  }
   .main {
-    padding: 18px 20px 20px;
+    padding: 6px;
     display: flex;
     flex-direction: column;
-    gap: 18px;
+    gap: 6px;
+  }
+  .main > [data-k="alerts"]:empty {
+    display: none;
   }
   .hero {
     display: flex;
@@ -2984,7 +3047,7 @@
   .bcards {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: 14px;
+    gap: 6px;
   }
   @container ec (min-width:640px) {
     .bcards {
@@ -3004,6 +3067,7 @@
     gap: 12px;
     padding: 16px 18px;
     border-radius: 18px;
+    border: 1px solid rgba(127, 127, 127, 0.38);
   }
   .bc-top {
     display: flex;
@@ -3237,8 +3301,6 @@
     box-sizing: border-box;
     padding: 12px 8px;
     border-radius: 12px;
-    background: var(--glass);
-    border: 1px solid var(--line);
   }
   .pk2 .pk .shd polygon {
     fill: rgba(255, 255, 255, 0.2);
@@ -3452,7 +3514,8 @@
     text-decoration: underline;
   }
   .vsec {
-    border-radius: 16px;
+    border-radius: 18px;
+    border: 1px solid rgba(127, 127, 127, 0.38);
     padding: 14px 18px;
   }
   .vsec .vhead {
@@ -4393,10 +4456,13 @@
 
   // src/util.js
   var clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  var UNIT_SCALE = { mV: 1e-3, kV: 1e3, mA: 1e-3, kA: 1e3, mW: 1e-3, kW: 1e3, MW: 1e6, mAh: 1e-3 };
   var num = (s) => {
     if (!s) return NaN;
     const v = parseFloat(s.state);
-    return isNaN(v) ? NaN : v;
+    if (isNaN(v)) return NaN;
+    const k = UNIT_SCALE[s.attributes && s.attributes.unit_of_measurement];
+    return k ? v * k : v;
   };
   var fmt = (v, d = 1) => isNaN(v) ? "\u2013" : v.toFixed(d);
   var fmtW = (w) => isNaN(w) ? "\u2013" : Math.abs(w) >= 1e3 ? (w / 1e3).toFixed(2) + " kW" : Math.round(w) + " W";
@@ -4555,6 +4621,12 @@
       const fn = (hass.states[id].attributes || {}).friendly_name || "";
       out.push({ name: fn.replace(/\s*cell voltage 1$/i, "").trim() || m[1], entity_base: m[1] });
     });
+    Object.keys(hass.states).forEach((id) => {
+      const m = id.match(/^sensor\.(.+)_cell_1_volt$/);
+      if (!m || out.some((x) => x.entity_base === m[1])) return;
+      const fn = (hass.states[id].attributes || {}).friendly_name || "";
+      out.push({ name: fn.replace(/\s*cell_1_volt$/i, "").trim() || m[1], entity_base: m[1], integration: "jkbms-rs485" });
+    });
     return out.sort((a, b) => a.entity_base.localeCompare(b.entity_base));
   }
   function discoverVictron(hass) {
@@ -4659,6 +4731,11 @@
     }
     _wake() {
       if (this._built && this._hass) this._update();
+      if (this._built && this._shown) {
+        this._zapKick();
+        this._elKick();
+        this._ringTick();
+      }
     }
     disconnectedCallback() {
       CARDS.delete(this);
@@ -4677,7 +4754,7 @@
       this._elT = null;
     }
     _id(b, key, domain = "sensor") {
-      return b.entities && b.entities[key] || `${domain}.${b.entity_base}_${key}`;
+      return b.entities && b.entities[key] || stdId(b, key, domain);
     }
     _set2(el, t) {
       if (el && el.textContent !== t) el.textContent = t;
@@ -4822,8 +4899,8 @@
     </div>
     <div class="facts tmpw" data-k="tmpw"></div>
     <div class="ctrl" data-k="ctrl"></div><div class="err" data-k="err"></div><div class="bc-foot" data-k="bcfoot">\u2013</div></div>`;
-      root.innerHTML = `<style>${CSS}</style><ha-card>
-    <div class="hdr"><div class="logo"><b>${c.title || tt("title_default")}</b></div></div>
+      root.innerHTML = `<style>${CSS}</style><ha-card class="${c.title ? "" : "notitle"}">
+    ${c.title ? `<div class="hdr"><div class="logo"><b>${c.title}</b></div></div>` : ""}
     <div class="main">
       <div data-k="alerts"></div>
       <div class="bcards">${(this._groupInfo() ? [c.batteries[this._groupInfo().mi]] : c.batteries).map(card).join("")}</div>
@@ -4935,7 +5012,7 @@
           return isNaN(p) ? V0 * I : p;
         })();
         const valid = cells.filter((x) => !isNaN(x)), mx = isNaN(g("max_cell_voltage")) ? Math.max(...valid) : g("max_cell_voltage"), mn = isNaN(g("min_cell_voltage")) ? Math.min(...valid) : g("min_cell_voltage");
-        const balS = S("balancer_bitmask") || S("balancing"), er = S("errors"), t = (k) => {
+        const balF = S("balancer_flag", "binary_sensor"), balS = S("balancer_bitmask") || S("balancing"), er = S("errors"), t = (k) => {
           const s = S(k);
           return s && s.state && !["", "unknown", "unavailable", "none", "None"].includes(s.state) ? s.state : "";
         };
@@ -4962,7 +5039,8 @@
           cells,
           res,
           resUnit: rsS && rsS.attributes && rsS.attributes.unit_of_measurement,
-          balMask: balS && !isNaN(parseInt(balS.state)) ? parseInt(balS.state) : 0,
+          // the bitmask of the balancing cells; an integration that only says "balancing on / off" balances the highest and the lowest cell
+          balMask: balS && !isNaN(parseInt(balS.state)) ? parseInt(balS.state) : balF && balF.state === "on" && g("max_voltage_cell") > 0 && g("min_voltage_cell") > 0 ? 1 << g("max_voltage_cell") - 1 | 1 << g("min_voltage_cell") - 1 : 0,
           temps: Array.from({ length: this._tOf(b) }, (_, i) => g(`temperature_sensor_${i + 1}`)),
           mos: g("power_tube_temperature"),
           state: off ? "offline" : I > 0.3 ? "charging" : I < -0.3 ? "discharging" : "idle",
@@ -4972,7 +5050,11 @@
           hw: t("hardware_version"),
           swv: t("software_version"),
           rt: t("total_runtime_formatted"),
-          err: t("errors"),
+          // other integrations report "No BMS alarms" / "OK" as the text of the alarm sensor: that is no alarm
+          err: (() => {
+            const e = t("errors");
+            return /^(no\s+(bms\s+)?(alarms?|errors?|faults?)|ok|normal|none)$/i.test(e.trim()) ? "" : e;
+          })(),
           cs: t("charge_status"),
           op: t("operation_status"),
           dsp: (() => {
@@ -6211,7 +6293,7 @@
     heating: "switch"
   };
   var batDom = (k) => BAT_DOM[k] || "sensor";
-  var batSel = (k) => ({ entity: { domain: BAT_DOM[k] ? [BAT_DOM[k]] : NUMD } });
+  var batSel = (k) => ({ entity: { domain: BAT_DOM[k] === "number" ? NUMD : BAT_DOM[k] ? [BAT_DOM[k]] : NUMD } });
   var batGroups = (n, t) => [
     [
       "eg_main",
@@ -6384,7 +6466,7 @@
       const d = document.createElement("details");
       d.className = "bsd";
       d.innerHTML = `<summary>${tt("ed_sensors")}</summary><div class="hint">${tt("ed_sensors_hint")}</div><div class="bsf"></div>`;
-      const dflt = (k) => `${batDom(k)}.${b.entity_base}_${k}`, cur = (k) => b.entities && b.entities[k] || (this._hass && this._hass.states[dflt(k)] ? dflt(k) : ""), sleep = (ms) => new Promise((r) => setTimeout(r, ms)), slot = () => d.querySelector(".bsf");
+      const dflt = (k) => stdId(b, k, batDom(k)), cur = (k) => b.entities && b.entities[k] || (this._hass && this._hass.states[dflt(k)] ? dflt(k) : ""), sleep = (ms) => new Promise((r) => setTimeout(r, ms)), slot = () => d.querySelector(".bsf");
       const dims = () => {
         const n = +(b.cells ?? this._config.cells ?? 16) <= 8 ? 8 : 16, t = +(b.temps ?? this._config.temps ?? 4);
         return batGroups(n, t).filter((g) => g[1].length);
@@ -6521,7 +6603,7 @@
         if (b.entity_base && !opts.find((d) => d.entity_base === b.entity_base))
           opts.push({ name: b.entity_base, entity_base: b.entity_base });
         const badge = !hasG ? `<span class="badge">${tt("ed_independent")}</span>` : pos === 0 ? `<span class="badge m">Master</span>` : `<span class="badge s">Slave ${b.slave || pos}</span>`;
-        const defId = `switch.${b.entity_base || "jk_bms_bms" + i}_display_always_on`, swIds = this._hass ? Object.keys(this._hass.states).filter((x) => x.startsWith("switch.") && /display/.test(x)) : [];
+        const defId = stdId({ ...b, entity_base: b.entity_base || "jk_bms_bms" + i }, "display_always_on", "switch"), swIds = this._hass ? Object.keys(this._hass.states).filter((x) => x.startsWith("switch.") && /display/.test(x)) : [];
         row.innerHTML = `<div class="bh"><span class="tt">${tt("ed_battery_n", { n: i + 1 })}</span>${badge}<button class="btn del" title="${tt("ed_delete")}">\u2715</button>
       </div>
       <div class="fg"><label class="fld"><span>${tt("ed_name")}</span><input class="nm" placeholder="${tt("ed_name_ph")}"></label>
@@ -6530,6 +6612,9 @@
           <option value="">${tt("ed_choose")}</option>${opts.map((d) => `<option value="${d.entity_base}">${d.entity_base}</option>`).join("")}</select>
       </label>
       </div>
+      <div class="fg"><label class="fld"><span>${tt("ed_integration")}</span>
+        <select class="intg">${Object.entries(INTEGRATIONS).map(([v, l]) => `<option value="${v}">${l}</option>`).join("")}</select>
+      </label></div>
       <div class="fg"><label class="fld"><span>${tt("lbl_cells")}</span><select class="b-cells">${[.../* @__PURE__ */ new Set([8, 16])].sort((x, y) => x - y).map((v) => `<option value="${v}">${v}</option>`).join("")}</select>
         </label>
         <label class="fld"><span>${tt("lbl_temps")}</span>
@@ -6561,6 +6646,7 @@
         row.appendChild(sd);
         nm.value = b.name || "";
         sel.value = b.entity_base || "";
+        row.querySelector(".intg").value = b.integration || "esphome";
         lay.value = b.layout || (i === 1 ? "bottom-left" : "top-left");
         role.value = b.role === "master" ? "master" : b.slave ? "slave:" + b.slave : b.role === "slave" ? "slave:" + (pos > 0 ? pos : 1) : "";
         ds.value = b.entities && b.entities.display_always_on || (this._hass && this._hass.states[defId] ? defId : "");
@@ -6631,11 +6717,18 @@
         sel.onchange = (e) => {
           b.entity_base = e.target.value;
           const d = detected.find((x) => x.entity_base === b.entity_base);
+          if (d && d.integration) b.integration = d.integration;
           if (d && !b.name) {
             b.name = d.name;
             nm.value = d.name;
           }
           this._emit();
+        };
+        row.querySelector(".intg").onchange = (e) => {
+          if (e.target.value === "esphome") delete b.integration;
+          else b.integration = e.target.value;
+          this._emit();
+          this._render();
         };
         ds.onchange = (e) => {
           const v = e.target.value.trim();
@@ -6674,7 +6767,7 @@
       const ent = { entity: { domain: "sensor" } }, c0 = this._config, slot = root.querySelector("#form");
       this._form = null;
       slot.innerHTML = `<div class="fg">
-      <label class="fld"><span>${tt("lbl_title")}</span><input class="f-title" placeholder="${tt("title_default")}">
+      <label class="fld"><span>${tt("lbl_title")}</span><input class="f-title" placeholder="">
       </label>
     <label class="fld"><span>${tt("lbl_language")}</span><select class="f-lang"><option value="auto">${tt("lang_auto")}</option>${Object.entries(
         ST.langList || { en: "English", fr: "Fran\xE7ais", de: "Deutsch", it: "Italiano", es: "Espa\xF1ol", ro: "Rom\xE2n\u0103" }

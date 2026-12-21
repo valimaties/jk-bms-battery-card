@@ -1,5 +1,6 @@
 import { CARDS, I18N, inPreview, loadLang, loadLangList, pickLang, tt } from "./i18n.js";
 import { GRN, PK, packOverlay, packSvg } from "./pack.js";
+import { stdId } from "./profiles.js";
 import { ST } from "./state.js";
 import { CSS } from "./styles.js";
 import { canon, clamp, fitLabel, fmt, fmtW, grpOrder, html, num, socColor } from "./util.js";
@@ -112,6 +113,13 @@ export class JkBatteryCard extends HTMLElement {
   }
   _wake() {
     if (this._built && this._hass) this._update();
+    // back in view (a rotated screen can hide the card for a moment): the animation loops stopped while it was hidden start again, even
+    // when nothing changed in the data and _update() returned early
+    if (this._built && this._shown) {
+      this._zapKick();
+      this._elKick();
+      this._ringTick();
+    }
   }
   disconnectedCallback() {
     CARDS.delete(this);
@@ -131,7 +139,7 @@ export class JkBatteryCard extends HTMLElement {
   }
 
   _id(b, key, domain = "sensor") {
-    return (b.entities && b.entities[key]) || `${domain}.${b.entity_base}_${key}`;
+    return (b.entities && b.entities[key]) || stdId(b, key, domain);
   }
   _set2(el, t) {
     if (el && el.textContent !== t) el.textContent = t;
@@ -294,8 +302,8 @@ export class JkBatteryCard extends HTMLElement {
     </div>
     <div class="facts tmpw" data-k="tmpw"></div>
     <div class="ctrl" data-k="ctrl"></div><div class="err" data-k="err"></div><div class="bc-foot" data-k="bcfoot">–</div></div>`;
-    root.innerHTML = `<style>${CSS}</style><ha-card>
-    <div class="hdr"><div class="logo"><b>${c.title || tt("title_default")}</b></div></div>
+    root.innerHTML = `<style>${CSS}</style><ha-card class="${c.title ? "" : "notitle"}">
+    ${c.title ? `<div class="hdr"><div class="logo"><b>${c.title}</b></div></div>` : ""}
     <div class="main">
       <div data-k="alerts"></div>
       <div class="bcards">${(this._groupInfo() ? [c.batteries[this._groupInfo().mi]] : c.batteries).map(card).join("")}</div>
@@ -451,7 +459,8 @@ export class JkBatteryCard extends HTMLElement {
       const valid = cells.filter((x) => !isNaN(x)),
         mx = isNaN(g("max_cell_voltage")) ? Math.max(...valid) : g("max_cell_voltage"),
         mn = isNaN(g("min_cell_voltage")) ? Math.min(...valid) : g("min_cell_voltage");
-      const balS = S("balancer_bitmask") || S("balancing"),
+      const balF = S("balancer_flag", "binary_sensor"),
+        balS = S("balancer_bitmask") || S("balancing"),
         er = S("errors"),
         t = (k) => {
           const s = S(k);
@@ -481,7 +490,13 @@ export class JkBatteryCard extends HTMLElement {
         cells,
         res,
         resUnit: rsS && rsS.attributes && rsS.attributes.unit_of_measurement,
-        balMask: balS && !isNaN(parseInt(balS.state)) ? parseInt(balS.state) : 0,
+        // the bitmask of the balancing cells; an integration that only says "balancing on / off" balances the highest and the lowest cell
+        balMask:
+          balS && !isNaN(parseInt(balS.state))
+            ? parseInt(balS.state)
+            : balF && balF.state === "on" && g("max_voltage_cell") > 0 && g("min_voltage_cell") > 0
+              ? (1 << (g("max_voltage_cell") - 1)) | (1 << (g("min_voltage_cell") - 1))
+              : 0,
         temps: Array.from({ length: this._tOf(b) }, (_, i) => g(`temperature_sensor_${i + 1}`)),
         mos: g("power_tube_temperature"),
         state: off ? "offline" : I > 0.3 ? "charging" : I < -0.3 ? "discharging" : "idle",
@@ -491,7 +506,11 @@ export class JkBatteryCard extends HTMLElement {
         hw: t("hardware_version"),
         swv: t("software_version"),
         rt: t("total_runtime_formatted"),
-        err: t("errors"),
+        // other integrations report "No BMS alarms" / "OK" as the text of the alarm sensor: that is no alarm
+        err: (() => {
+          const e = t("errors");
+          return /^(no\s+(bms\s+)?(alarms?|errors?|faults?)|ok|normal|none)$/i.test(e.trim()) ? "" : e;
+        })(),
         cs: t("charge_status"),
         op: t("operation_status"),
         dsp: (() => {

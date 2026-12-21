@@ -74,6 +74,7 @@
   "ed_name": "Nombre mostrado",
   "ed_name_ph": "p. ej. Batería antigua",
   "ed_entity": "Entidad JK-BMS",
+  "ed_integration": "Integración",
   "ed_choose": "– elegir batería –",
   "ed_cell1": "Posición de la celda 1",
   "pos_tl": "arriba-izquierda",

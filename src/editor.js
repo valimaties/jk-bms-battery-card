@@ -1,5 +1,6 @@
 import { ECSS } from "./editor-styles.js";
 import { CARDS, I18N, inPreview, loadLang, loadLangList, pickLang, tt } from "./i18n.js";
+import { INTEGRATIONS, stdId } from "./profiles.js";
 import { ST } from "./state.js";
 import { grpOrder } from "./util.js";
 import { VIC_EXTRA, VIC_TILES, discoverBatteries, discoverVictron } from "./victron.js";
@@ -29,7 +30,8 @@ const BAT_DOM = {
   heating: "switch",
 };
 const batDom = (k) => BAT_DOM[k] || "sensor";
-const batSel = (k) => ({ entity: { domain: BAT_DOM[k] ? [BAT_DOM[k]] : NUMD } });
+// the capacity and the balance voltages are `number` entities in the ESPHome integration, other integrations expose them as `sensor`
+const batSel = (k) => ({ entity: { domain: BAT_DOM[k] === "number" ? NUMD : BAT_DOM[k] ? [BAT_DOM[k]] : NUMD } });
 export const batGroups = (n, t) => [
   [
     "eg_main",
@@ -209,7 +211,7 @@ export class JkBatteryCardEditor extends HTMLElement {
     const d = document.createElement("details");
     d.className = "bsd";
     d.innerHTML = `<summary>${tt("ed_sensors")}</summary><div class="hint">${tt("ed_sensors_hint")}</div><div class="bsf"></div>`;
-    const dflt = (k) => `${batDom(k)}.${b.entity_base}_${k}`,
+    const dflt = (k) => stdId(b, k, batDom(k)),
       cur = (k) => (b.entities && b.entities[k]) || (this._hass && this._hass.states[dflt(k)] ? dflt(k) : ""),
       sleep = (ms) => new Promise((r) => setTimeout(r, ms)),
       slot = () => d.querySelector(".bsf");
@@ -376,7 +378,7 @@ export class JkBatteryCardEditor extends HTMLElement {
         : pos === 0
           ? `<span class="badge m">Master</span>`
           : `<span class="badge s">Slave ${b.slave || pos}</span>`;
-      const defId = `switch.${b.entity_base || "jk_bms_bms" + i}_display_always_on`,
+      const defId = stdId({ ...b, entity_base: b.entity_base || "jk_bms_bms" + i }, "display_always_on", "switch"),
         swIds = this._hass
           ? Object.keys(this._hass.states).filter((x) => x.startsWith("switch.") && /display/.test(x))
           : [];
@@ -388,6 +390,9 @@ export class JkBatteryCardEditor extends HTMLElement {
           <option value="">${tt("ed_choose")}</option>${opts.map((d) => `<option value="${d.entity_base}">${d.entity_base}</option>`).join("")}</select>
       </label>
       </div>
+      <div class="fg"><label class="fld"><span>${tt("ed_integration")}</span>
+        <select class="intg">${Object.entries(INTEGRATIONS).map(([v, l]) => `<option value="${v}">${l}</option>`).join("")}</select>
+      </label></div>
       <div class="fg"><label class="fld"><span>${tt("lbl_cells")}</span><select class="b-cells">${[...new Set([8, 16])]
         .sort((x, y) => x - y)
         .map((v) => `<option value="${v}">${v}</option>`)
@@ -428,6 +433,7 @@ export class JkBatteryCardEditor extends HTMLElement {
       row.appendChild(sd);
       nm.value = b.name || "";
       sel.value = b.entity_base || "";
+      row.querySelector(".intg").value = b.integration || "esphome";
       lay.value = b.layout || (i === 1 ? "bottom-left" : "top-left");
       role.value =
         b.role === "master"
@@ -511,11 +517,18 @@ export class JkBatteryCardEditor extends HTMLElement {
       sel.onchange = (e) => {
         b.entity_base = e.target.value;
         const d = detected.find((x) => x.entity_base === b.entity_base);
+        if (d && d.integration) b.integration = d.integration;
         if (d && !b.name) {
           b.name = d.name;
           nm.value = d.name;
         }
         this._emit();
+      };
+      row.querySelector(".intg").onchange = (e) => {
+        if (e.target.value === "esphome") delete b.integration;
+        else b.integration = e.target.value;
+        this._emit();
+        this._render();
       };
       ds.onchange = (e) => {
         const v = e.target.value.trim();
@@ -557,7 +570,7 @@ export class JkBatteryCardEditor extends HTMLElement {
       slot = root.querySelector("#form");
     this._form = null;
     slot.innerHTML = `<div class="fg">
-      <label class="fld"><span>${tt("lbl_title")}</span><input class="f-title" placeholder="${tt("title_default")}">
+      <label class="fld"><span>${tt("lbl_title")}</span><input class="f-title" placeholder="">
       </label>
     <label class="fld"><span>${tt("lbl_language")}</span><select class="f-lang"><option value="auto">${tt("lang_auto")}</option>${Object.entries(
       ST.langList || { en: "English", fr: "Français", de: "Deutsch", it: "Italiano", es: "Español", ro: "Română" },

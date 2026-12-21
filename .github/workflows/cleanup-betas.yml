@@ -1,0 +1,33 @@
+name: Remove betas
+
+# Publishing a final release (not a pre-release) deletes the pre-releases of the same version and their tags:
+# publishing v1.0.4 removes v1.0.4_beta1, v1.0.4_beta2, v1.0.4-rc1 and so on. Other versions are never touched.
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  cleanup:
+    if: ${{ !github.event.release.prerelease }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Delete the pre-releases of this version
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          FINAL_TAG: ${{ github.event.release.tag_name }}
+        run: |
+          gh release list --limit 100 --json tagName,isPrerelease \
+            --jq '.[] | select(.isPrerelease) | .tagName' |
+          while read -r tag; do
+            case "$tag" in
+              "$FINAL_TAG"_*|"$FINAL_TAG"-*)
+                echo "Deleting $tag"
+                gh release delete "$tag" --cleanup-tag --yes
+                ;;
+            esac
+          done
