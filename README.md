@@ -87,7 +87,7 @@ batteries:
 
 | Option | Default | Description |
 |---|---|---|
-| `title` | translated "Battery bank" | Card title |
+| `title` | none | Card title; the header is not drawn when empty |
 | `batteries[].name` | entity base | Name shown on the card |
 | `batteries[].entity_base` | – | Entity id without `sensor.` and without the `_cell_voltage_1` suffix |
 | `batteries[].entities` | – | Override single entities that do not have the standard names; the editor fills it in, see *Custom entity names* |

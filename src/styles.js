@@ -1301,10 +1301,13 @@ export const CSS = `
     font-size: 18px;
   }
   .main {
-    padding: 18px 20px 20px;
+    padding: 6px;
     display: flex;
     flex-direction: column;
-    gap: 18px;
+    gap: 6px;
+  }
+  .main > [data-k="alerts"]:empty {
+    display: none;
   }
   .hero {
     display: flex;
@@ -1354,7 +1357,7 @@ export const CSS = `
   .bcards {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: 14px;
+    gap: 6px;
   }
   @container ec (min-width:640px) {
     .bcards {

@@ -2979,10 +2979,13 @@
     font-size: 18px;
   }
   .main {
-    padding: 18px 20px 20px;
+    padding: 6px;
     display: flex;
     flex-direction: column;
-    gap: 18px;
+    gap: 6px;
+  }
+  .main > [data-k="alerts"]:empty {
+    display: none;
   }
   .hero {
     display: flex;
@@ -3032,7 +3035,7 @@
   .bcards {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: 14px;
+    gap: 6px;
   }
   @container ec (min-width:640px) {
     .bcards {
@@ -4880,7 +4883,7 @@
     <div class="facts tmpw" data-k="tmpw"></div>
     <div class="ctrl" data-k="ctrl"></div><div class="err" data-k="err"></div><div class="bc-foot" data-k="bcfoot">\u2013</div></div>`;
       root.innerHTML = `<style>${CSS}</style><ha-card>
-    <div class="hdr"><div class="logo"><b>${c.title || tt("title_default")}</b></div></div>
+    ${c.title ? `<div class="hdr"><div class="logo"><b>${c.title}</b></div></div>` : ""}
     <div class="main">
       <div data-k="alerts"></div>
       <div class="bcards">${(this._groupInfo() ? [c.batteries[this._groupInfo().mi]] : c.batteries).map(card).join("")}</div>
@@ -6747,7 +6750,7 @@
       const ent = { entity: { domain: "sensor" } }, c0 = this._config, slot = root.querySelector("#form");
       this._form = null;
       slot.innerHTML = `<div class="fg">
-      <label class="fld"><span>${tt("lbl_title")}</span><input class="f-title" placeholder="${tt("title_default")}">
+      <label class="fld"><span>${tt("lbl_title")}</span><input class="f-title" placeholder="">
       </label>
     <label class="fld"><span>${tt("lbl_language")}</span><select class="f-lang"><option value="auto">${tt("lang_auto")}</option>${Object.entries(
         ST.langList || { en: "English", fr: "Fran\xE7ais", de: "Deutsch", it: "Italiano", es: "Espa\xF1ol", ro: "Rom\xE2n\u0103" }

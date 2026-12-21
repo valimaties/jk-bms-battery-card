@@ -570,7 +570,7 @@ export class JkBatteryCardEditor extends HTMLElement {
       slot = root.querySelector("#form");
     this._form = null;
     slot.innerHTML = `<div class="fg">
-      <label class="fld"><span>${tt("lbl_title")}</span><input class="f-title" placeholder="${tt("title_default")}">
+      <label class="fld"><span>${tt("lbl_title")}</span><input class="f-title" placeholder="">
       </label>
     <label class="fld"><span>${tt("lbl_language")}</span><select class="f-lang"><option value="auto">${tt("lang_auto")}</option>${Object.entries(
       ST.langList || { en: "English", fr: "Français", de: "Deutsch", it: "Italiano", es: "Español", ro: "Română" },

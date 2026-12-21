@@ -296,7 +296,7 @@ export class JkBatteryCard extends HTMLElement {
     <div class="facts tmpw" data-k="tmpw"></div>
     <div class="ctrl" data-k="ctrl"></div><div class="err" data-k="err"></div><div class="bc-foot" data-k="bcfoot">–</div></div>`;
     root.innerHTML = `<style>${CSS}</style><ha-card>
-    <div class="hdr"><div class="logo"><b>${c.title || tt("title_default")}</b></div></div>
+    ${c.title ? `<div class="hdr"><div class="logo"><b>${c.title}</b></div></div>` : ""}
     <div class="main">
       <div data-k="alerts"></div>
       <div class="bcards">${(this._groupInfo() ? [c.batteries[this._groupInfo().mi]] : c.batteries).map(card).join("")}</div>
