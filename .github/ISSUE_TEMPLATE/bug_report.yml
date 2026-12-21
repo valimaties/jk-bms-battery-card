@@ -1,0 +1,64 @@
+name: Bug report
+description: Something does not work or is shown wrong
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. The card was tested only with the JK BMS PB2A16S20P v19 (ESPHome), so the details below help a lot.
+        For a new function or a change of the look, use the **Feature request** form instead.
+  - type: input
+    id: card_version
+    attributes:
+      label: Card version
+      description: For example 1.0.4 (the release you installed, or the beta).
+    validations:
+      required: true
+  - type: dropdown
+    id: integration
+    attributes:
+      label: Integration that provides the entities
+      options:
+        - ESPHome (syssi/esphome-jk-bms)
+        - JK-BMS RS485 add-on (jean-luc1203)
+        - Another integration
+    validations:
+      required: true
+  - type: input
+    id: ha_version
+    attributes:
+      label: Home Assistant version and device
+      description: For example 2026.11.2, in the Android companion app / Chrome on Windows / Safari on iPhone.
+    validations:
+      required: true
+  - type: input
+    id: bms
+    attributes:
+      label: BMS model and firmware
+      description: For example JK PB2A16S20P v19.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens
+      description: What you see, and what you expected to see.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How to reproduce it
+      placeholder: |
+        1. ...
+        2. ...
+  - type: textarea
+    id: yaml
+    attributes:
+      label: Card configuration
+      description: The YAML of the card (Edit card, Show code editor). Remove anything private.
+      render: yaml
+  - type: textarea
+    id: extra
+    attributes:
+      label: Screenshots, video or console errors
+      description: Drag files here. Browser console errors (F12, Console) are useful for anything that does not load.

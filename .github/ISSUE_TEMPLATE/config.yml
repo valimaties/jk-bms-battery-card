@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Documentation (README)
+    url: https://github.com/valimaties/jk-bms-battery-card#readme
+    about: Options, screen-only mode, integrations and the sections layout are described in the README.
