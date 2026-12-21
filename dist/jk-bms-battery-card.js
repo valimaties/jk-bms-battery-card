@@ -2836,6 +2836,9 @@
   }
   ha-card {
     background: var(--ha-card-background, var(--card-background-color, #1d1f23));
+    border: 1px solid rgba(127, 127, 127, 0.38);
+    box-shadow: none;
+    border-radius: 18px;
     color: var(--txt);
   }
   .hdr {
@@ -2978,6 +2981,15 @@
   .hdr .logo b {
     font-size: 18px;
   }
+  ha-card.notitle {
+    background: none;
+    border: none;
+    border-radius: 0;
+    overflow: visible;
+  }
+  ha-card.notitle .main {
+    padding: 0;
+  }
   .main {
     padding: 6px;
     display: flex;
@@ -3055,6 +3067,7 @@
     gap: 12px;
     padding: 16px 18px;
     border-radius: 18px;
+    border: 1px solid rgba(127, 127, 127, 0.38);
   }
   .bc-top {
     display: flex;
@@ -3288,8 +3301,6 @@
     box-sizing: border-box;
     padding: 12px 8px;
     border-radius: 12px;
-    background: var(--glass);
-    border: 1px solid var(--line);
   }
   .pk2 .pk .shd polygon {
     fill: rgba(255, 255, 255, 0.2);
@@ -3503,7 +3514,8 @@
     text-decoration: underline;
   }
   .vsec {
-    border-radius: 16px;
+    border-radius: 18px;
+    border: 1px solid rgba(127, 127, 127, 0.38);
     padding: 14px 18px;
   }
   .vsec .vhead {
@@ -4882,7 +4894,7 @@
     </div>
     <div class="facts tmpw" data-k="tmpw"></div>
     <div class="ctrl" data-k="ctrl"></div><div class="err" data-k="err"></div><div class="bc-foot" data-k="bcfoot">\u2013</div></div>`;
-      root.innerHTML = `<style>${CSS}</style><ha-card>
+      root.innerHTML = `<style>${CSS}</style><ha-card class="${c.title ? "" : "notitle"}">
     ${c.title ? `<div class="hdr"><div class="logo"><b>${c.title}</b></div></div>` : ""}
     <div class="main">
       <div data-k="alerts"></div>

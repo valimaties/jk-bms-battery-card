@@ -295,7 +295,7 @@ export class JkBatteryCard extends HTMLElement {
     </div>
     <div class="facts tmpw" data-k="tmpw"></div>
     <div class="ctrl" data-k="ctrl"></div><div class="err" data-k="err"></div><div class="bc-foot" data-k="bcfoot">–</div></div>`;
-    root.innerHTML = `<style>${CSS}</style><ha-card>
+    root.innerHTML = `<style>${CSS}</style><ha-card class="${c.title ? "" : "notitle"}">
     ${c.title ? `<div class="hdr"><div class="logo"><b>${c.title}</b></div></div>` : ""}
     <div class="main">
       <div data-k="alerts"></div>

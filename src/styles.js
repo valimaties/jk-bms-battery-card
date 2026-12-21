@@ -1158,6 +1158,9 @@ export const CSS = `
   }
   ha-card {
     background: var(--ha-card-background, var(--card-background-color, #1d1f23));
+    border: 1px solid rgba(127, 127, 127, 0.38);
+    box-shadow: none;
+    border-radius: 18px;
     color: var(--txt);
   }
   .hdr {
@@ -1300,6 +1303,15 @@ export const CSS = `
   .hdr .logo b {
     font-size: 18px;
   }
+  ha-card.notitle {
+    background: none;
+    border: none;
+    border-radius: 0;
+    overflow: visible;
+  }
+  ha-card.notitle .main {
+    padding: 0;
+  }
   .main {
     padding: 6px;
     display: flex;
@@ -1377,6 +1389,7 @@ export const CSS = `
     gap: 12px;
     padding: 16px 18px;
     border-radius: 18px;
+    border: 1px solid rgba(127, 127, 127, 0.38);
   }
   .bc-top {
     display: flex;
@@ -1610,8 +1623,6 @@ export const CSS = `
     box-sizing: border-box;
     padding: 12px 8px;
     border-radius: 12px;
-    background: var(--glass);
-    border: 1px solid var(--line);
   }
   .pk2 .pk .shd polygon {
     fill: rgba(255, 255, 255, 0.2);
@@ -1825,7 +1836,8 @@ export const CSS = `
     text-decoration: underline;
   }
   .vsec {
-    border-radius: 16px;
+    border-radius: 18px;
+    border: 1px solid rgba(127, 127, 127, 0.38);
     padding: 14px 18px;
   }
   .vsec .vhead {
