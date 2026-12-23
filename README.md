@@ -14,7 +14,10 @@ Balancing: the highest cell gives to the lowest one and the two are joined by a 
 
 <p align="center"><img src="docs/balancing.gif" alt="Balancing between several pairs of cells" width="720"></p>
 
-## What's new in 1.0.5
+## What's new
+
+<details name="whatsnew" open>
+<summary><b>Latest: 1.0.5</b></summary>
 
 - **No name, no label**: a battery without a display name shows no name (the group list and the messages still use its entity name).
 - **Victron, consumed since full**: a new tile for the `consumed_amphours` sensor (the Ah taken out since the last full charge), next to *Total consumed*.
@@ -25,7 +28,12 @@ Balancing: the highest cell gives to the lowest one and the two are joined by a 
 - **Magnifier button** moved to the top right, so the battery name and the state badge start at the left edge; the badge no longer reaches the BMS screen.
 - **`cell_resistance: false`** hides the cell resistances (also a checkbox in the card editor).
 
-## What's new in 1.0.4
+</details>
+
+<details name="whatsnew">
+<summary><b>Older versions</b></summary>
+
+### 1.0.4
 
 - **Automatic unit conversion**: an entity that reports millivolts, kilowatts, milliamps and the like (`mV`, `kV`, `mA`, `kW`, `mW`, `MW`, `mAh`) is converted by its `unit_of_measurement` to the V, A, W and Ah the card shows. Useful with other integrations (for example Gobel Battery Monitor) mapped through `batteries[].entities`, no helper sensors needed.
 - **Other integrations**: each battery has an *Integration* option. Besides the default ESPHome one ([syssi/esphome-jk-bms](https://github.com/syssi/esphome-jk-bms)) there is [jean-luc1203/jkbms-rs485-addon](https://github.com/jean-luc1203/jkbms-rs485-addon) (JK-BMS over RS485 / Modbus with MQTT): set `integration: jkbms-rs485` and the `entity_base` of its entities (for example `bms_1_bms` for `sensor.bms_1_bms_cell_1_volt`) and the card finds the sensors by itself. Entities that you map by hand in `entities` still win.
@@ -33,7 +41,7 @@ Balancing: the highest cell gives to the lowest one and the two are joined by a 
 - **Cleaner look**: without a `title` the card shows no title bar and no background of its own, with the same spacing on all sides; the battery and Victron boxes have a light outline and the same corner radius, and the cells have no frame around them.
 - **Animations restart after the card was hidden**: after a screen rotation (or any moment the card was out of view) the electrons, the balancing lightning and the display ring start again even if the values did not change.
 
-## What's new in 1.0.3
+### 1.0.3
 
 - **Screen-only mode**: the card can show nothing but the JK display, with the main screen, the cells screen, or both one under the other (see *Screen-only mode*).
 - **SETTING page on the screen**: change the display mode, the battery name, the number of cells, the cell layout and the round button, and save it into the dashboard.
@@ -46,6 +54,24 @@ Balancing: the highest cell gives to the lowest one and the two are joined by a 
 > **Tested only with the JK BMS PB2A16S20P v19.** Using the card with another BMS (other model or firmware, different entity names or values) is your own responsibility: expect that things may not work as shown.
 >
 > **This card is distributed "as is"**, without any warranty of any kind and without any promise of support or fixes. You use it at your own risk.
+
+### 1.0.2
+
+- **8 cells in one row**, as an alternative to two rows of 4.
+- **Manual sensor selection** for each battery in the editor, for BMS units whose entities do not have the standard names.
+- **Heating button** can be shown or hidden.
+- **Layout and editor improvements**: temperatures before the switches, more or fewer electrons depending on the cable length.
+- New animations in the README.
+
+### 1.0.1
+
+- **Translations fixed**: all languages are bundled in the card file, so nothing else has to be installed (they were missing when installed from the Marketplace).
+
+### 1.0.0
+
+- First public release: one card per JK-BMS battery with the pack drawn cell by cell (8 or 16 cells), balancing view, BMS screen replica, master / slave groups, switches with confirmation, optional Victron data and a visual editor, in six languages.
+
+</details>
 
 ## Features
 
