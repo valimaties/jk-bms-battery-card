@@ -51,6 +51,7 @@
   "vt_voltage": "SmartShunt-Spannung",
   "vt_current": "Strom",
   "vt_power": "Leistung",
+  "vt_consumed_amphours": "Verbraucht seit voll",
   "vt_time_to_go": "Restzeit",
   "vt_battery_state": "Batteriestatus",
   "vt_multiplus_voltage": "Multiplus-II-Spannung",

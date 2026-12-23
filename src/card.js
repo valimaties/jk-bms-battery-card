@@ -586,7 +586,7 @@ export class JkBatteryCard extends HTMLElement {
           s0._n = sg0;
           s0.innerHTML =
             packSvg(n, i, grp ? grp.order.length : 1, lay, rw, this._tOf(bcfg)) +
-            packOverlay(!!grp, bcfg.name || bcfg.entity_base);
+            packOverlay(!!grp, bcfg.name || "");
           this._elInit(s0);
           s0.querySelectorAll("[data-mw]").forEach(fitLabel);
           s0.addEventListener("click", (e) => {
@@ -618,7 +618,7 @@ export class JkBatteryCard extends HTMLElement {
           sl.value = String(this._sel || 0);
         } else {
           const nm = q("bcname");
-          if (nm) this._set2(nm, b.name);
+          if (nm) this._set2(nm, bcfg.name || ""); // no display name set: no name shown
         }
       }
       const balOn = !!b.balMask && b.state !== "offline",
@@ -647,7 +647,7 @@ export class JkBatteryCard extends HTMLElement {
         strip._n = sig;
         strip.innerHTML =
           packSvg(n, i, grp ? grp.order.length : 1, lay, rw, this._tOf(bcfg)) +
-          packOverlay(!!grp, bcfg.name || bcfg.entity_base);
+          packOverlay(!!grp, bcfg.name || "");
         this._elInit(strip);
         strip.querySelectorAll("[data-mw]").forEach(fitLabel);
         strip.addEventListener("click", (e) => {
@@ -739,6 +739,11 @@ export class JkBatteryCard extends HTMLElement {
         q("facts"),
         row(tt("remaining"), `${fmt(b.rem, 0)} Ah · ${fmt((b.rem * b.V) / 1000, 2)} kWh`, "capacity_remaining") +
           row(
+            tt("cycles_soh"),
+            `${E(fmt(b.cyc, 0), "charging_cycles")} · ${E(fmt(b.soh, 0) + "%", "state_of_health")}`,
+            "charging_cycles",
+          ) +
+          row(
             "Min",
             `<i>${E("#" + ((imn >= 0 ? imn : b.cells.indexOf(vmin)) + 1), "min_voltage_cell")}</i> · ${fmt(vmin, 3)} V`,
             "min_cell_voltage",
@@ -747,11 +752,6 @@ export class JkBatteryCard extends HTMLElement {
             "Max",
             `<i>${E("#" + ((imx >= 0 ? imx : b.cells.indexOf(vmax)) + 1), "max_voltage_cell")}</i> · ${fmt(vmax, 3)} V`,
             "max_cell_voltage",
-          ) +
-          row(
-            tt("cycles_soh"),
-            `${E(fmt(b.cyc, 0), "charging_cycles")} · ${E(fmt(b.soh, 0) + "%", "state_of_health")}`,
-            "charging_cycles",
           ) +
           row(
             tt("balancing"),
@@ -1086,7 +1086,7 @@ export class JkBatteryCard extends HTMLElement {
           });
         }
         const nm = strip.querySelector(".scrname"),
-          label = si === 0 ? bcfg.name || bcfg.entity_base || "" : "";
+          label = si === 0 ? bcfg.name || "" : "";
         if (nm && nm.textContent !== label) nm.textContent = label;
         this._paintScreen(strip.querySelector(".dsp"), { ci, b, G0, grp, imx, imn, don, rec });
       });

@@ -14,6 +14,12 @@ Balancing: the highest cell gives to the lowest one and the two are joined by a 
 
 <p align="center"><img src="docs/balancing.gif" alt="Balancing between several pairs of cells" width="720"></p>
 
+## What's new in 1.0.5
+
+- **No name, no label**: a battery without a display name shows no name (the group list and the messages still use its entity name).
+- **Victron, consumed since full**: a new tile for the `consumed_amphours` sensor (the Ah taken out since the last full charge), next to *Total consumed*.
+- **Cycles · SOH** moved right after *Remaining*.
+
 ## What's new in 1.0.4
 
 - **Automatic unit conversion**: an entity that reports millivolts, kilowatts, milliamps and the like (`mV`, `kV`, `mA`, `kW`, `mW`, `MW`, `mAh`) is converted by its `unit_of_measurement` to the V, A, W and Ah the card shows. Useful with other integrations (for example Gobel Battery Monitor) mapped through `batteries[].entities`, no helper sensors needed.
@@ -111,7 +117,7 @@ batteries:
 
 ### Screen-only mode
 
-For a dashboard that only needs the display, set `view: screen`: no BMS, no cells, no numbers or texts around it, just the JK screen with the name of the battery in grey above it. You choose the page of the screen:
+For a dashboard that only needs the display, set `view: screen`: no BMS, no cells, no numbers or texts around it, just the JK screen with the display name of the battery (if you set one) in grey above it. You choose the page of the screen:
 
 ```yaml
 type: custom:jk-bms-battery-card
@@ -217,7 +223,7 @@ victron:
   voltage: sensor.victron_mqtt_battery_1_battery_voltage
   current: sensor.victron_mqtt_battery_1_battery_current
   power: sensor.victron_mqtt_battery_1_battery_power
-  # also: time_to_go, battery_state, multiplus_voltage, inverter_state, system_state,
+  # also: consumed_amphours, time_to_go, battery_state, multiplus_voltage, inverter_state, system_state,
   #       dc_temp, consumed_ah, cycles, last_full_charge, alarm_low_battery
 ```
 

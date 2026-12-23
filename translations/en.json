@@ -51,6 +51,7 @@
   "vt_voltage": "SmartShunt voltage",
   "vt_current": "Current",
   "vt_power": "Power",
+  "vt_consumed_amphours": "Consumed since full",
   "vt_time_to_go": "Time left",
   "vt_battery_state": "Battery state",
   "vt_multiplus_voltage": "Multiplus II voltage",

@@ -59,6 +59,7 @@
     vt_voltage: "SmartShunt-Spannung",
     vt_current: "Strom",
     vt_power: "Leistung",
+    vt_consumed_amphours: "Verbraucht seit voll",
     vt_time_to_go: "Restzeit",
     vt_battery_state: "Batteriestatus",
     vt_multiplus_voltage: "Multiplus-II-Spannung",
@@ -262,6 +263,7 @@
     vt_voltage: "SmartShunt voltage",
     vt_current: "Current",
     vt_power: "Power",
+    vt_consumed_amphours: "Consumed since full",
     vt_time_to_go: "Time left",
     vt_battery_state: "Battery state",
     vt_multiplus_voltage: "Multiplus II voltage",
@@ -465,6 +467,7 @@
     vt_voltage: "Tensi\xF3n SmartShunt",
     vt_current: "Corriente",
     vt_power: "Potencia",
+    vt_consumed_amphours: "Consumido desde lleno",
     vt_time_to_go: "Tiempo restante",
     vt_battery_state: "Estado de la bater\xEDa",
     vt_multiplus_voltage: "Tensi\xF3n Multiplus II",
@@ -668,6 +671,7 @@
     vt_voltage: "Tension SmartShunt",
     vt_current: "Courant",
     vt_power: "Puissance",
+    vt_consumed_amphours: "Consomm\xE9 depuis plein",
     vt_time_to_go: "Temps restant",
     vt_battery_state: "\xC9tat de la batterie",
     vt_multiplus_voltage: "Tension Multiplus II",
@@ -871,6 +875,7 @@
     vt_voltage: "Tensione SmartShunt",
     vt_current: "Corrente",
     vt_power: "Potenza",
+    vt_consumed_amphours: "Consumato da pieno",
     vt_time_to_go: "Tempo rimasto",
     vt_battery_state: "Stato batteria",
     vt_multiplus_voltage: "Tensione Multiplus II",
@@ -1074,6 +1079,7 @@
     vt_voltage: "Tens. SmartShunt",
     vt_current: "Curent",
     vt_power: "Putere",
+    vt_consumed_amphours: "Consumat de la plin",
     vt_time_to_go: "Timp r\u0103mas",
     vt_battery_state: "Stare baterie",
     vt_multiplus_voltage: "Tens. Multiplus II",
@@ -4572,6 +4578,12 @@
       re: /cumulative_ah_drawn/
     },
     {
+      k: "consumed_amphours",
+      g: "hist",
+      f: (r) => Math.abs(+r).toFixed(1) + " Ah",
+      re: /consumed_amphours/
+    },
+    {
       k: "cycles",
       g: "hist",
       f: (r) => r,
@@ -5091,7 +5103,7 @@
           const s0 = q("bccells") || (this._pp && this._pp.i === i ? this._pp.strip : null), sg0 = n + "/" + (grp ? grp.order.length : 1) + "/" + lay + "/" + rw + "/" + this._tOf(bcfg);
           if (s0 && s0._n !== sg0) {
             s0._n = sg0;
-            s0.innerHTML = packSvg(n, i, grp ? grp.order.length : 1, lay, rw, this._tOf(bcfg)) + packOverlay(!!grp, bcfg.name || bcfg.entity_base);
+            s0.innerHTML = packSvg(n, i, grp ? grp.order.length : 1, lay, rw, this._tOf(bcfg)) + packOverlay(!!grp, bcfg.name || "");
             this._elInit(s0);
             s0.querySelectorAll("[data-mw]").forEach(fitLabel);
             s0.addEventListener("click", (e) => {
@@ -5121,7 +5133,7 @@
             sl.value = String(this._sel || 0);
           } else {
             const nm = q("bcname");
-            if (nm) this._set2(nm, b.name);
+            if (nm) this._set2(nm, bcfg.name || "");
           }
         }
         const balOn = !!b.balMask && b.state !== "offline", chip = q("bcchip");
@@ -5142,7 +5154,7 @@
         const sig = n + "/" + (grp ? grp.order.length : 1) + "/" + lay + "/" + rw + "/" + this._tOf(bcfg);
         if (strip._n !== sig) {
           strip._n = sig;
-          strip.innerHTML = packSvg(n, i, grp ? grp.order.length : 1, lay, rw, this._tOf(bcfg)) + packOverlay(!!grp, bcfg.name || bcfg.entity_base);
+          strip.innerHTML = packSvg(n, i, grp ? grp.order.length : 1, lay, rw, this._tOf(bcfg)) + packOverlay(!!grp, bcfg.name || "");
           this._elInit(strip);
           strip.querySelectorAll("[data-mw]").forEach(fitLabel);
           strip.addEventListener("click", (e) => {
@@ -5205,6 +5217,10 @@
         setH(
           q("facts"),
           row(tt("remaining"), `${fmt(b.rem, 0)} Ah \xB7 ${fmt(b.rem * b.V / 1e3, 2)} kWh`, "capacity_remaining") + row(
+            tt("cycles_soh"),
+            `${E(fmt(b.cyc, 0), "charging_cycles")} \xB7 ${E(fmt(b.soh, 0) + "%", "state_of_health")}`,
+            "charging_cycles"
+          ) + row(
             "Min",
             `<i>${E("#" + ((imn >= 0 ? imn : b.cells.indexOf(vmin)) + 1), "min_voltage_cell")}</i> \xB7 ${fmt(vmin, 3)} V`,
             "min_cell_voltage"
@@ -5212,10 +5228,6 @@
             "Max",
             `<i>${E("#" + ((imx >= 0 ? imx : b.cells.indexOf(vmax)) + 1), "max_voltage_cell")}</i> \xB7 ${fmt(vmax, 3)} V`,
             "max_cell_voltage"
-          ) + row(
-            tt("cycles_soh"),
-            `${E(fmt(b.cyc, 0), "charging_cycles")} \xB7 ${E(fmt(b.soh, 0) + "%", "state_of_health")}`,
-            "charging_cycles"
           ) + row(
             tt("balancing"),
             don >= 0 ? `\u26A1 #${don + 1} \u2192 #${rec + 1}` : !b.sw.balancer ? tt("bal_off") : !isNaN(b.balStart) && vmax < b.balStart ? `${tt("bal_wait")} <i>(max ${fmt(vmax, 3)} &lt; ${fmt(b.balStart, 2)} V)</i>` : tt("bal_wait"),
@@ -5455,7 +5467,7 @@
               strip.querySelector(".dsp").setAttribute("data-pg", go.dataset.go);
             });
           }
-          const nm = strip.querySelector(".scrname"), label = si === 0 ? bcfg.name || bcfg.entity_base || "" : "";
+          const nm = strip.querySelector(".scrname"), label = si === 0 ? bcfg.name || "" : "";
           if (nm && nm.textContent !== label) nm.textContent = label;
           this._paintScreen(strip.querySelector(".dsp"), { ci, b, G0, grp, imx, imn, don, rec });
         });

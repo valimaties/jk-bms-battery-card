@@ -51,6 +51,7 @@
   "vt_voltage": "Tens. SmartShunt",
   "vt_current": "Curent",
   "vt_power": "Putere",
+  "vt_consumed_amphours": "Consumat de la plin",
   "vt_time_to_go": "Timp rămas",
   "vt_battery_state": "Stare baterie",
   "vt_multiplus_voltage": "Tens. Multiplus II",

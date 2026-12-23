@@ -87,6 +87,12 @@ export const VIC_TILES = [
     re: /cumulative_ah_drawn/,
   },
   {
+    k: "consumed_amphours",
+    g: "hist",
+    f: (r) => Math.abs(+r).toFixed(1) + " Ah",
+    re: /consumed_amphours/,
+  },
+  {
     k: "cycles",
     g: "hist",
     f: (r) => r,

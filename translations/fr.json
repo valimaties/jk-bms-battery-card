@@ -51,6 +51,7 @@
   "vt_voltage": "Tension SmartShunt",
   "vt_current": "Courant",
   "vt_power": "Puissance",
+  "vt_consumed_amphours": "Consommé depuis plein",
   "vt_time_to_go": "Temps restant",
   "vt_battery_state": "État de la batterie",
   "vt_multiplus_voltage": "Tension Multiplus II",
