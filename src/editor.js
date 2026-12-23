@@ -603,7 +603,8 @@ export class JkBatteryCardEditor extends HTMLElement {
       </select>
     </label>
     <label class="chk"><input class="f-glare" type="checkbox"> ${tt("lbl_glare")}</label>
-    <label class="chk"><input class="f-btnall" type="checkbox"> ${tt("lbl_btnall")}</label>`;
+    <label class="chk"><input class="f-btnall" type="checkbox"> ${tt("lbl_btnall")}</label>
+    <label class="chk"><input class="f-cellres" type="checkbox"> ${tt("lbl_cellres")}</label>`;
     const q2 = (k) => slot.querySelector(k);
     q2(".f-title").value = c0.title || "";
     q2(".f-lang").value = c0.language || "auto";
@@ -612,6 +613,12 @@ export class JkBatteryCardEditor extends HTMLElement {
     q2(".f-btnall").onchange = (ev) => {
       if (ev.target.checked) delete this._config.button_all_pages;
       else this._config.button_all_pages = false;
+      this._emit();
+    };
+    q2(".f-cellres").checked = c0.cell_resistance !== false;
+    q2(".f-cellres").onchange = (ev) => {
+      if (ev.target.checked) delete this._config.cell_resistance;
+      else this._config.cell_resistance = false;
       this._emit();
     };
     q2(".f-perf").value = c0.performance || "auto";

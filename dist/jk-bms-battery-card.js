@@ -1,6 +1,6 @@
 (() => {
   // src/version.js
-  var VERSION = true ? "1.0.4" : "dev";
+  var VERSION = true ? "1.0.5" : "dev";
 
   // src/state.js
   var ST = { lang: "en", editing: 0, langList: null };
@@ -59,6 +59,7 @@
     vt_voltage: "SmartShunt-Spannung",
     vt_current: "Strom",
     vt_power: "Leistung",
+    vt_consumed_amphours: "Verbraucht seit voll",
     vt_time_to_go: "Restzeit",
     vt_battery_state: "Batteriestatus",
     vt_multiplus_voltage: "Multiplus-II-Spannung",
@@ -141,6 +142,7 @@
     ek_total_runtime_formatted: "Gesamtlaufzeit",
     ek_charge_status: "Ladestatus",
     ek_operation_status: "Betriebsstatus",
+    lbl_cellres: "Zellwiderst\xE4nde anzeigen",
     lbl_glare: "Lichtreflexion auf dem BMS-Display",
     lbl_btnall: "Runden Display-Knopf auf allen Seiten des Bildschirms zeigen (sonst nur auf der Hauptseite)",
     ed_advanced: "Erweiterte Einstellungen",
@@ -262,6 +264,7 @@
     vt_voltage: "SmartShunt voltage",
     vt_current: "Current",
     vt_power: "Power",
+    vt_consumed_amphours: "Consumed since full",
     vt_time_to_go: "Time left",
     vt_battery_state: "Battery state",
     vt_multiplus_voltage: "Multiplus II voltage",
@@ -344,6 +347,7 @@
     ek_total_runtime_formatted: "Total runtime",
     ek_charge_status: "Charge status",
     ek_operation_status: "Operation status",
+    lbl_cellres: "Show cell resistances",
     lbl_glare: "Light reflection on the BMS screen",
     lbl_btnall: "Show the round display button on every page of the screen (otherwise only on the main page)",
     ed_advanced: "Advanced settings",
@@ -465,6 +469,7 @@
     vt_voltage: "Tensi\xF3n SmartShunt",
     vt_current: "Corriente",
     vt_power: "Potencia",
+    vt_consumed_amphours: "Consumido desde lleno",
     vt_time_to_go: "Tiempo restante",
     vt_battery_state: "Estado de la bater\xEDa",
     vt_multiplus_voltage: "Tensi\xF3n Multiplus II",
@@ -547,6 +552,7 @@
     ek_total_runtime_formatted: "Tiempo total de funcionamiento",
     ek_charge_status: "Estado de carga (estado)",
     ek_operation_status: "Estado de funcionamiento",
+    lbl_cellres: "Mostrar las resistencias de las celdas",
     lbl_glare: "Reflejo de luz en la pantalla BMS",
     lbl_btnall: "Mostrar el bot\xF3n redondo de la pantalla en todas las p\xE1ginas (si no, solo en la principal)",
     ed_advanced: "Ajustes avanzados",
@@ -668,6 +674,7 @@
     vt_voltage: "Tension SmartShunt",
     vt_current: "Courant",
     vt_power: "Puissance",
+    vt_consumed_amphours: "Consomm\xE9 depuis plein",
     vt_time_to_go: "Temps restant",
     vt_battery_state: "\xC9tat de la batterie",
     vt_multiplus_voltage: "Tension Multiplus II",
@@ -750,6 +757,7 @@
     ek_total_runtime_formatted: "Dur\xE9e de fonctionnement totale",
     ek_charge_status: "\xC9tat de charge (statut)",
     ek_operation_status: "\xC9tat de fonctionnement",
+    lbl_cellres: "Afficher les r\xE9sistances des cellules",
     lbl_glare: "Reflet de lumi\xE8re sur l'\xE9cran BMS",
     lbl_btnall: "Afficher le bouton rond de l'\xE9cran sur toutes les pages (sinon seulement sur la page principale)",
     ed_advanced: "R\xE9glages avanc\xE9s",
@@ -871,6 +879,7 @@
     vt_voltage: "Tensione SmartShunt",
     vt_current: "Corrente",
     vt_power: "Potenza",
+    vt_consumed_amphours: "Consumato da pieno",
     vt_time_to_go: "Tempo rimasto",
     vt_battery_state: "Stato batteria",
     vt_multiplus_voltage: "Tensione Multiplus II",
@@ -953,6 +962,7 @@
     ek_total_runtime_formatted: "Tempo di funzionamento totale",
     ek_charge_status: "Stato di carica (stato)",
     ek_operation_status: "Stato di funzionamento",
+    lbl_cellres: "Mostra le resistenze delle celle",
     lbl_glare: "Riflesso di luce sullo schermo BMS",
     lbl_btnall: "Mostra il pulsante rotondo dello schermo in tutte le pagine (altrimenti solo nella principale)",
     ed_advanced: "Impostazioni avanzate",
@@ -1074,6 +1084,7 @@
     vt_voltage: "Tens. SmartShunt",
     vt_current: "Curent",
     vt_power: "Putere",
+    vt_consumed_amphours: "Consumat de la plin",
     vt_time_to_go: "Timp r\u0103mas",
     vt_battery_state: "Stare baterie",
     vt_multiplus_voltage: "Tens. Multiplus II",
@@ -1095,7 +1106,7 @@
     ed_delete: "\u0218terge bateria",
     ed_battery_n: "Bateria {n}",
     ed_name: "Nume afi\u0219at",
-    ed_name_ph: "ex. Bat. Old",
+    ed_name_ph: "ex. Baterie 1",
     ed_entity: "Entitate JK-BMS",
     ed_integration: "Integrare",
     ed_choose: "\u2013 alege bateria \u2013",
@@ -1156,6 +1167,7 @@
     ek_total_runtime_formatted: "Timp total de func\u021Bionare",
     ek_charge_status: "Stare \xEEnc\u0103rcare",
     ek_operation_status: "Stare func\u021Bionare",
+    lbl_cellres: "Afi\u0219eaz\u0103 rezisten\u021Bele celulelor",
     lbl_glare: "Reflexia de lumin\u0103 pe ecranul BMS",
     lbl_btnall: "Arat\u0103 butonul rotund al display-ului pe toate paginile ecranului (altfel doar pe pagina principal\u0103)",
     ed_advanced: "Set\u0103ri avansate",
@@ -3782,12 +3794,16 @@
   }
   .ov .hd2 {
     position: absolute;
-    left: 34px;
+    left: 4px;
     top: 0.4cqw;
     display: flex;
     align-items: center;
     gap: 8px;
     max-width: 60%;
+    line-height: 1.2; /* the space above the screen is small; the line height of the page would make the badge reach it */
+  }
+  .ov .hd2 .chip {
+    padding: 2px 9px;
   }
   .ov .pksel option {
     background: var(--card-background-color, #1c1c1c);
@@ -3854,7 +3870,7 @@
     .ov .hd2 {
       position: static;
       order: -1;
-      margin-left: 30px;
+      margin: 0 34px 0 4px;
       max-width: 100%;
     }
     .ov .pkname {
@@ -4128,7 +4144,9 @@
     box-sizing: border-box;
   }
   .dpopbk .dp {
-    width: min(94vw, 980px);
+    /* never wider than what fits in the height too (a phone in landscape): the screen is 610 x 423, plus the hint under it */
+    width: min(94vw, 980px, calc((100vh - 72px) * 1.44));
+    width: min(94vw, 980px, calc((100dvh - 72px) * 1.44));
     background: none;
     border: 0;
     padding: 0;
@@ -4142,6 +4160,9 @@
   }
   .dpsvg .gl {
     opacity: 0.45;
+  }
+  :host(.nores) .pk2 .tr {
+    display: none !important;
   }
   :host(.noglare) .gl {
     display: none;
@@ -4216,8 +4237,8 @@
   }
   .zoom {
     position: absolute;
-    top: 8px;
-    left: 8px;
+    top: -10px; /* in the corner of the card, not of the picture */
+    right: -10px;
     z-index: 2;
     width: 28px;
     height: 28px;
@@ -4248,10 +4269,42 @@
   }
   .ppopbk .pp {
     width: min(96vw, calc((100vh - 48px) * 1.85));
+    width: min(96vw, calc((100dvh - 48px) * 1.85));
   }
   .ppopbk .pk2 {
     width: 100%;
     background: var(--card-background-color, #1c1c1c);
+  }
+  /* a phone held upright: the popup counts as a narrow card, so it gets the same stacked layout (name, battery, numbers under it) */
+  @media (orientation: portrait) {
+    .ppopbk .pp {
+      container: pkw/inline-size;
+      width: min(96vw, calc((100dvh - 48px) * 0.8));
+    }
+  }
+  /* a phone held sideways: the wide layout, with the texts scaling with the picture (their minimum sizes are too big for it) */
+  @media (orientation: landscape) {
+    /* the cell resistances, hidden on a narrow card, have room here */
+    .ppopbk .pk2 .tr {
+      display: inline;
+    }
+    @container pk (max-width: 699px) {
+      .ppopbk .ov .pkname {
+        font-size: 2.6cqw;
+      }
+      .ppopbk .ov .hd2 .chip,
+      .ppopbk .ov .pksel {
+        font-size: 2cqw;
+        padding: 0.2cqw 1.2cqw;
+      }
+      .ppopbk .ov .bg .l {
+        font-size: 1.5cqw;
+        letter-spacing: 0;
+      }
+      .ppopbk .ov .bg b {
+        font-size: 3cqw;
+      }
+    }
   }
   .dpopbk .dp {
     position: relative;
@@ -4501,7 +4554,6 @@
       k: "soc",
       g: "bat",
       f: (r) => Math.round(+r) + " %",
-      d: "sensor.victron_mqtt_battery_290_battery_soc",
       re: /battery.*battery_soc/,
       c: (r) => socColor(+r)
     },
@@ -4509,14 +4561,12 @@
       k: "voltage",
       g: "bat",
       f: (r) => (+r).toFixed(2) + " V",
-      d: "sensor.victron_mqtt_battery_290_battery_voltage",
       re: /battery.*battery_voltage/
     },
     {
       k: "current",
       g: "bat",
       f: (r) => (+r).toFixed(1) + " A",
-      d: "sensor.victron_mqtt_battery_290_battery_current",
       re: /battery.*battery_current/,
       c: (r) => +r > 0.3 ? "#7fb58e" : +r < -0.3 ? "#d9a066" : ""
     },
@@ -4524,7 +4574,6 @@
       k: "power",
       g: "bat",
       f: (r) => Math.round(+r) + " W",
-      d: "sensor.victron_mqtt_battery_290_battery_power",
       re: /battery.*battery_power/,
       c: (r) => +r > 0 ? "#7fb58e" : +r < 0 ? "#d9a066" : ""
     },
@@ -4532,14 +4581,12 @@
       k: "time_to_go",
       g: "bat",
       f: (r) => hms(r),
-      d: "sensor.victron_mqtt_battery_290_battery_time_to_go",
       re: /time_to_go/
     },
     {
       k: "battery_state",
       g: "bat",
       f: (r) => title(r),
-      d: "sensor.gx_device_dc_battery_state",
       re: /dc_battery_state/,
       c: (r) => ({ charging: "#7fb58e", discharging: "#c9695c" })[String(r).toLowerCase()] || ""
     },
@@ -4547,14 +4594,12 @@
       k: "multiplus_voltage",
       g: "inv",
       f: (r) => (+r).toFixed(2) + " V",
-      d: "sensor.multiplus_ii_48_6k5_100_50_id_288_dc_voltage",
       re: /multiplus.*dc_voltage/
     },
     {
       k: "inverter_state",
       g: "inv",
       f: (r) => title(r),
-      d: "sensor.victron_mqtt_vebus_288_vebus_inverter_state",
       re: /vebus.*inverter_state/,
       c: (r) => {
         r = String(r).toLowerCase();
@@ -4565,42 +4610,42 @@
       k: "system_state",
       g: "inv",
       f: (r) => title(r),
-      d: "sensor.victron_mqtt_system_0_system_state",
       re: /system_state/
     },
     {
       k: "dc_temp",
       g: "inv",
       f: (r) => (+r).toFixed(1) + " \xB0C",
-      d: "sensor.victron_mqtt_vebus_288_vebus_inverter_dc_temperature",
       re: /dc_temperature/
     },
     {
       k: "consumed_ah",
       g: "hist",
       f: (r) => Math.abs(Math.round(+r)) + " Ah",
-      d: "sensor.smartshunt_500a_50mv_id_290_cumulative_ah_drawn",
       re: /cumulative_ah_drawn/
+    },
+    {
+      k: "consumed_amphours",
+      g: "hist",
+      f: (r) => Math.abs(+r).toFixed(1) + " Ah",
+      re: /consumed_amphours/
     },
     {
       k: "cycles",
       g: "hist",
       f: (r) => r,
-      d: "sensor.smartshunt_500a_50mv_id_290_total_charge_cycles",
       re: /total_charge_cycles/
     },
     {
       k: "last_full_charge",
       g: "hist",
       f: (r) => hms(r),
-      d: "sensor.smartshunt_500a_50mv_id_290_time_since_last_full_charge",
       re: /time_since_last_full_charge/
     }
   ];
   var VIC_EXTRA = [
     {
       k: "alarm_low_battery",
-      d: "sensor.victron_mqtt_vebus_288_vebus_inverter_alarm_low_battery",
       re: /alarm_low_battery/
     }
   ];
@@ -4632,7 +4677,7 @@
   function discoverVictron(hass) {
     const ids = Object.keys(hass.states).filter((i) => i.startsWith("sensor.")), out = {};
     [...VIC_EXTRA, ...VIC_TILES].forEach((t) => {
-      out[t.k] = hass.states[t.d] && t.d || ids.find((i) => t.re.test(i) && /victron|smartshunt|multiplus|gx_device|vebus/.test(i)) || "";
+      out[t.k] = ids.find((i) => t.re.test(i) && /victron|smartshunt|multiplus|gx_device|vebus/.test(i)) || "";
     });
     return out;
   }
@@ -4650,8 +4695,8 @@
       const bats = hass ? discoverBatteries(hass) : [];
       return {
         batteries: bats.length ? bats : [
-          { name: "Bat. Old", entity_base: "jk_bms_bms0" },
-          { name: "Bat. New", entity_base: "jk_bms_bms1" }
+          { name: "Battery 1", entity_base: "jk_bms_bms0" },
+          { name: "Battery 2", entity_base: "jk_bms_bms1" }
         ],
         victron: hass ? discoverVictron(hass) : {}
       };
@@ -4680,7 +4725,7 @@
     }
     set hass(h) {
       this._hass = h;
-      if (ST.editing > 0 && this._shown || this._pvw || this._vis === false) return;
+      if (ST.editing > 0 && this._shown || this._pvw || this._hidden()) return;
       const nl = this._wantLang(h);
       if (nl !== this._lang) {
         this._setLang(nl);
@@ -4710,8 +4755,7 @@
           const v = es[es.length - 1].isIntersecting;
           if (v !== this._vis) {
             this._vis = v;
-            this.classList.toggle("offscreen", !v);
-            if (v) this._wake();
+            this._visSync();
           }
         });
         this._io.observe(this);
@@ -4728,6 +4772,15 @@
       const root = this.shadowRoot || this.attachShadow({ mode: "open" });
       root.innerHTML = `<style>.pv{padding:16px;color:var(--secondary-text-color,#9b9b9b);font-size:13px}.pv b{display:block;color:var(--primary-text-color,#e1e1e1);font-size:16px;margin-bottom:4px}</style><ha-card>
       <div class="pv"><b>${this._cfg && this._cfg.title || tt("title_default")}</b>${tt("preview_off")}</div></ha-card>`;
+    }
+    // out of view, unless an enlarged view (pack or screen) is open: that one covers the page while the card's own place in the page can
+    // be anywhere (a rotated screen moves it out of view), so it keeps updating
+    _hidden() {
+      return this._vis === false && !this._pp && !this._pop;
+    }
+    _visSync() {
+      this.classList.toggle("offscreen", this._hidden());
+      if (!this._hidden()) this._wake();
     }
     _wake() {
       if (this._built && this._hass) this._update();
@@ -4836,6 +4889,7 @@
       });
     }
     _afterClose() {
+      this._visSync();
       if (this._langDirty && this._built) {
         this._langDirty = false;
         this._build();
@@ -4872,6 +4926,7 @@
       this._closeDisp();
       this._closePack(true);
       this.classList.toggle("noglare", c.glare === false);
+      this.classList.toggle("nores", c.cell_resistance === false);
       this.classList.toggle("btnmain", c.button_all_pages === false);
       this.classList.toggle("lite", this._isLite());
       this._dsig = null;
@@ -5105,7 +5160,7 @@
           const s0 = q("bccells") || (this._pp && this._pp.i === i ? this._pp.strip : null), sg0 = n + "/" + (grp ? grp.order.length : 1) + "/" + lay + "/" + rw + "/" + this._tOf(bcfg);
           if (s0 && s0._n !== sg0) {
             s0._n = sg0;
-            s0.innerHTML = packSvg(n, i, grp ? grp.order.length : 1, lay, rw, this._tOf(bcfg)) + packOverlay(!!grp, bcfg.name || bcfg.entity_base);
+            s0.innerHTML = packSvg(n, i, grp ? grp.order.length : 1, lay, rw, this._tOf(bcfg)) + packOverlay(!!grp, bcfg.name || "");
             this._elInit(s0);
             s0.querySelectorAll("[data-mw]").forEach(fitLabel);
             s0.addEventListener("click", (e) => {
@@ -5135,7 +5190,7 @@
             sl.value = String(this._sel || 0);
           } else {
             const nm = q("bcname");
-            if (nm) this._set2(nm, b.name);
+            if (nm) this._set2(nm, bcfg.name || "");
           }
         }
         const balOn = !!b.balMask && b.state !== "offline", chip = q("bcchip");
@@ -5156,7 +5211,7 @@
         const sig = n + "/" + (grp ? grp.order.length : 1) + "/" + lay + "/" + rw + "/" + this._tOf(bcfg);
         if (strip._n !== sig) {
           strip._n = sig;
-          strip.innerHTML = packSvg(n, i, grp ? grp.order.length : 1, lay, rw, this._tOf(bcfg)) + packOverlay(!!grp, bcfg.name || bcfg.entity_base);
+          strip.innerHTML = packSvg(n, i, grp ? grp.order.length : 1, lay, rw, this._tOf(bcfg)) + packOverlay(!!grp, bcfg.name || "");
           this._elInit(strip);
           strip.querySelectorAll("[data-mw]").forEach(fitLabel);
           strip.addEventListener("click", (e) => {
@@ -5205,7 +5260,7 @@
           cls[k].classList.toggle("bal", pair.includes(k));
           cls[k].classList.toggle("donor", k === don);
           cls[k].classList.toggle("recv", k === rec);
-          cls[k].querySelector("title").textContent = `#${k + 1} \xB7 ${fmt(v, 3)} V \xB7 ${fmtRb(b, b.res[k])}`;
+          cls[k].querySelector("title").textContent = `#${k + 1} \xB7 ${fmt(v, 3)} V${this._cfg.cell_resistance === false ? "" : " \xB7 " + fmtRb(b, b.res[k])}`;
         }
         strip._id = i;
         strip._zp = don >= 0 ? { a: [+cls[don].dataset.lx, +cls[don].dataset.ly], b: [+cls[rec].dataset.lx, +cls[rec].dataset.ly] } : null;
@@ -5219,6 +5274,10 @@
         setH(
           q("facts"),
           row(tt("remaining"), `${fmt(b.rem, 0)} Ah \xB7 ${fmt(b.rem * b.V / 1e3, 2)} kWh`, "capacity_remaining") + row(
+            tt("cycles_soh"),
+            `${E(fmt(b.cyc, 0), "charging_cycles")} \xB7 ${E(fmt(b.soh, 0) + "%", "state_of_health")}`,
+            "charging_cycles"
+          ) + row(
             "Min",
             `<i>${E("#" + ((imn >= 0 ? imn : b.cells.indexOf(vmin)) + 1), "min_voltage_cell")}</i> \xB7 ${fmt(vmin, 3)} V`,
             "min_cell_voltage"
@@ -5226,10 +5285,6 @@
             "Max",
             `<i>${E("#" + ((imx >= 0 ? imx : b.cells.indexOf(vmax)) + 1), "max_voltage_cell")}</i> \xB7 ${fmt(vmax, 3)} V`,
             "max_cell_voltage"
-          ) + row(
-            tt("cycles_soh"),
-            `${E(fmt(b.cyc, 0), "charging_cycles")} \xB7 ${E(fmt(b.soh, 0) + "%", "state_of_health")}`,
-            "charging_cycles"
           ) + row(
             tt("balancing"),
             don >= 0 ? `\u26A1 #${don + 1} \u2192 #${rec + 1}` : !b.sw.balancer ? tt("bal_off") : !isNaN(b.balStart) && vmax < b.balStart ? `${tt("bal_wait")} <i>(max ${fmt(vmax, 3)} &lt; ${fmt(b.balStart, 2)} V)</i>` : tt("bal_wait"),
@@ -5469,7 +5524,7 @@
               strip.querySelector(".dsp").setAttribute("data-pg", go.dataset.go);
             });
           }
-          const nm = strip.querySelector(".scrname"), label = si === 0 ? bcfg.name || bcfg.entity_base || "" : "";
+          const nm = strip.querySelector(".scrname"), label = si === 0 ? bcfg.name || "" : "";
           if (nm && nm.textContent !== label) nm.textContent = label;
           this._paintScreen(strip.querySelector(".dsp"), { ci, b, G0, grp, imx, imn, don, rec });
         });
@@ -5676,7 +5731,7 @@
     }
     _elTick(t) {
       this._elT = null;
-      if (ST.editing > 0 || this._vis === false) return;
+      if (ST.editing > 0 || this._hidden()) return;
       if (t - (this._elLast || 0) < (this.classList.contains("lite") ? 85 : 45)) {
         this._elT = requestAnimationFrame((tt2) => this._elTick(tt2));
         return;
@@ -5727,7 +5782,7 @@
     // rhythm of a real discharge: 2-4 quick strikes that weaken, then a pause; the bolt takes a new shape on every strike
     _zapTick() {
       this._zapT = null;
-      if (ST.editing > 0 || this._vis === false) return;
+      if (ST.editing > 0 || this._hidden()) return;
       const now = performance.now();
       let active = false, still = typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
       this.shadowRoot.querySelectorAll(".pk2").forEach((strip) => {
@@ -5794,7 +5849,7 @@
     _ringTick() {
       clearTimeout(this._rgT);
       this._rgT = null;
-      if (!this.shadowRoot || ST.editing > 0 || this._vis === false) return;
+      if (!this.shadowRoot || ST.editing > 0 || this._hidden()) return;
       const now = performance.now();
       let next = Infinity;
       this.shadowRoot.querySelectorAll(".dsp:not(.off)").forEach((d) => {
@@ -5880,6 +5935,7 @@
         p.ph.remove();
         p.bk.remove();
         if (this._pp === p) this._pp = null;
+        this._visSync();
       };
       if (now || !p.ph.isConnected) {
         end();
@@ -6073,8 +6129,16 @@
       };
       box._t = setTimeout(back, 8e3);
     }
+    // the card must not get shorter while it is being refreshed, not even for a moment: on iPhone, a page that shrinks under the scroll
+    // position pulls the view up and leaves it there. The height is released after the new content has been laid out and painted.
+    _holdHeight() {
+      const h = this.offsetHeight;
+      if (h) this.style.minHeight = h + "px";
+      cancelAnimationFrame(this._hr);
+      this._hr = requestAnimationFrame(() => this._hr = requestAnimationFrame(() => this.style.minHeight = ""));
+    }
     _update() {
-      if (!this._built || !this._hass || ST.editing > 0 && this._shown || this._vis === false) return;
+      if (!this._built || !this._hass || ST.editing > 0 && this._shown || this._hidden()) return;
       ST.lang = this._lang || ST.lang;
       const d = this._data = this._compute();
       const sig = this._hass ? Object.values(this._cfg.victron || {}).concat((this._cfg.batteries || []).map((b) => this._id(b, "heating", "switch"))).map((id) => {
@@ -6083,9 +6147,9 @@
       }).join("|") + JSON.stringify(d) : "";
       if (sig && sig === this._dsig && this._shown && !this._pop && !this._pp) return;
       this._dsig = sig;
+      this._holdHeight();
       this._updSimple(d);
       this._updVictron();
-      this.style.minHeight = "";
       this._shown = true;
     }
   };
@@ -6791,7 +6855,8 @@
       </select>
     </label>
     <label class="chk"><input class="f-glare" type="checkbox"> ${tt("lbl_glare")}</label>
-    <label class="chk"><input class="f-btnall" type="checkbox"> ${tt("lbl_btnall")}</label>`;
+    <label class="chk"><input class="f-btnall" type="checkbox"> ${tt("lbl_btnall")}</label>
+    <label class="chk"><input class="f-cellres" type="checkbox"> ${tt("lbl_cellres")}</label>`;
       const q2 = (k) => slot.querySelector(k);
       q2(".f-title").value = c0.title || "";
       q2(".f-lang").value = c0.language || "auto";
@@ -6800,6 +6865,12 @@
       q2(".f-btnall").onchange = (ev) => {
         if (ev.target.checked) delete this._config.button_all_pages;
         else this._config.button_all_pages = false;
+        this._emit();
+      };
+      q2(".f-cellres").checked = c0.cell_resistance !== false;
+      q2(".f-cellres").onchange = (ev) => {
+        if (ev.target.checked) delete this._config.cell_resistance;
+        else this._config.cell_resistance = false;
         this._emit();
       };
       q2(".f-perf").value = c0.performance || "auto";

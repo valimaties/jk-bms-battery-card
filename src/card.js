@@ -28,8 +28,8 @@ export class JkBatteryCard extends HTMLElement {
       batteries: bats.length
         ? bats
         : [
-            { name: "Bat. Old", entity_base: "jk_bms_bms0" },
-            { name: "Bat. New", entity_base: "jk_bms_bms1" },
+            { name: "Battery 1", entity_base: "jk_bms_bms0" },
+            { name: "Battery 2", entity_base: "jk_bms_bms1" },
           ],
       victron: hass ? discoverVictron(hass) : {},
     };
@@ -60,7 +60,7 @@ export class JkBatteryCard extends HTMLElement {
   }
   set hass(h) {
     this._hass = h;
-    if ((ST.editing > 0 && this._shown) || this._pvw || this._vis === false) return; // editor open: stay still
+    if ((ST.editing > 0 && this._shown) || this._pvw || this._hidden()) return; // editor open: stay still
     const nl = this._wantLang(h);
     if (nl !== this._lang) {
       this._setLang(nl);
@@ -91,8 +91,7 @@ export class JkBatteryCard extends HTMLElement {
         const v = es[es.length - 1].isIntersecting;
         if (v !== this._vis) {
           this._vis = v;
-          this.classList.toggle("offscreen", !v);
-          if (v) this._wake();
+          this._visSync();
         }
       });
       this._io.observe(this);
@@ -110,6 +109,15 @@ export class JkBatteryCard extends HTMLElement {
     const root = this.shadowRoot || this.attachShadow({ mode: "open" });
     root.innerHTML = `<style>.pv{padding:16px;color:var(--secondary-text-color,#9b9b9b);font-size:13px}.pv b{display:block;color:var(--primary-text-color,#e1e1e1);font-size:16px;margin-bottom:4px}</style><ha-card>
       <div class="pv"><b>${(this._cfg && this._cfg.title) || tt("title_default")}</b>${tt("preview_off")}</div></ha-card>`;
+  }
+  // out of view, unless an enlarged view (pack or screen) is open: that one covers the page while the card's own place in the page can
+  // be anywhere (a rotated screen moves it out of view), so it keeps updating
+  _hidden() {
+    return this._vis === false && !this._pp && !this._pop;
+  }
+  _visSync() {
+    this.classList.toggle("offscreen", this._hidden());
+    if (!this._hidden()) this._wake();
   }
   _wake() {
     if (this._built && this._hass) this._update();
@@ -234,6 +242,7 @@ export class JkBatteryCard extends HTMLElement {
     });
   }
   _afterClose() {
+    this._visSync();
     if (this._langDirty && this._built) {
       this._langDirty = false;
       this._build();
@@ -274,6 +283,7 @@ export class JkBatteryCard extends HTMLElement {
     this._closeDisp();
     this._closePack(true);
     this.classList.toggle("noglare", c.glare === false);
+    this.classList.toggle("nores", c.cell_resistance === false);
     this.classList.toggle("btnmain", c.button_all_pages === false);
     this.classList.toggle("lite", this._isLite());
     this._dsig = null;
@@ -586,7 +596,7 @@ export class JkBatteryCard extends HTMLElement {
           s0._n = sg0;
           s0.innerHTML =
             packSvg(n, i, grp ? grp.order.length : 1, lay, rw, this._tOf(bcfg)) +
-            packOverlay(!!grp, bcfg.name || bcfg.entity_base);
+            packOverlay(!!grp, bcfg.name || "");
           this._elInit(s0);
           s0.querySelectorAll("[data-mw]").forEach(fitLabel);
           s0.addEventListener("click", (e) => {
@@ -618,7 +628,7 @@ export class JkBatteryCard extends HTMLElement {
           sl.value = String(this._sel || 0);
         } else {
           const nm = q("bcname");
-          if (nm) this._set2(nm, b.name);
+          if (nm) this._set2(nm, bcfg.name || ""); // no display name set: no name shown
         }
       }
       const balOn = !!b.balMask && b.state !== "offline",
@@ -647,7 +657,7 @@ export class JkBatteryCard extends HTMLElement {
         strip._n = sig;
         strip.innerHTML =
           packSvg(n, i, grp ? grp.order.length : 1, lay, rw, this._tOf(bcfg)) +
-          packOverlay(!!grp, bcfg.name || bcfg.entity_base);
+          packOverlay(!!grp, bcfg.name || "");
         this._elInit(strip);
         strip.querySelectorAll("[data-mw]").forEach(fitLabel);
         strip.addEventListener("click", (e) => {
@@ -714,7 +724,7 @@ export class JkBatteryCard extends HTMLElement {
         cls[k].classList.toggle("bal", pair.includes(k));
         cls[k].classList.toggle("donor", k === don);
         cls[k].classList.toggle("recv", k === rec);
-        cls[k].querySelector("title").textContent = `#${k + 1} · ${fmt(v, 3)} V · ${fmtRb(b, b.res[k])}`;
+        cls[k].querySelector("title").textContent = `#${k + 1} · ${fmt(v, 3)} V${this._cfg.cell_resistance === false ? "" : " · " + fmtRb(b, b.res[k])}`;
       }
       strip._id = i;
       strip._zp =
@@ -739,6 +749,11 @@ export class JkBatteryCard extends HTMLElement {
         q("facts"),
         row(tt("remaining"), `${fmt(b.rem, 0)} Ah · ${fmt((b.rem * b.V) / 1000, 2)} kWh`, "capacity_remaining") +
           row(
+            tt("cycles_soh"),
+            `${E(fmt(b.cyc, 0), "charging_cycles")} · ${E(fmt(b.soh, 0) + "%", "state_of_health")}`,
+            "charging_cycles",
+          ) +
+          row(
             "Min",
             `<i>${E("#" + ((imn >= 0 ? imn : b.cells.indexOf(vmin)) + 1), "min_voltage_cell")}</i> · ${fmt(vmin, 3)} V`,
             "min_cell_voltage",
@@ -747,11 +762,6 @@ export class JkBatteryCard extends HTMLElement {
             "Max",
             `<i>${E("#" + ((imx >= 0 ? imx : b.cells.indexOf(vmax)) + 1), "max_voltage_cell")}</i> · ${fmt(vmax, 3)} V`,
             "max_cell_voltage",
-          ) +
-          row(
-            tt("cycles_soh"),
-            `${E(fmt(b.cyc, 0), "charging_cycles")} · ${E(fmt(b.soh, 0) + "%", "state_of_health")}`,
-            "charging_cycles",
           ) +
           row(
             tt("balancing"),
@@ -1086,7 +1096,7 @@ export class JkBatteryCard extends HTMLElement {
           });
         }
         const nm = strip.querySelector(".scrname"),
-          label = si === 0 ? bcfg.name || bcfg.entity_base || "" : "";
+          label = si === 0 ? bcfg.name || "" : "";
         if (nm && nm.textContent !== label) nm.textContent = label;
         this._paintScreen(strip.querySelector(".dsp"), { ci, b, G0, grp, imx, imn, don, rec });
       });
@@ -1324,7 +1334,7 @@ export class JkBatteryCard extends HTMLElement {
   }
   _elTick(t) {
     this._elT = null;
-    if (ST.editing > 0 || this._vis === false) return;
+    if (ST.editing > 0 || this._hidden()) return;
     if (t - (this._elLast || 0) < (this.classList.contains("lite") ? 85 : 45)) {
       this._elT = requestAnimationFrame((tt) => this._elTick(tt));
       return;
@@ -1389,7 +1399,7 @@ export class JkBatteryCard extends HTMLElement {
   // rhythm of a real discharge: 2-4 quick strikes that weaken, then a pause; the bolt takes a new shape on every strike
   _zapTick() {
     this._zapT = null;
-    if (ST.editing > 0 || this._vis === false) return;
+    if (ST.editing > 0 || this._hidden()) return;
     const now = performance.now();
     let active = false,
       still = typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -1476,7 +1486,7 @@ export class JkBatteryCard extends HTMLElement {
   _ringTick() {
     clearTimeout(this._rgT);
     this._rgT = null;
-    if (!this.shadowRoot || ST.editing > 0 || this._vis === false) return;
+    if (!this.shadowRoot || ST.editing > 0 || this._hidden()) return;
     const now = performance.now();
     let next = Infinity;
     this.shadowRoot.querySelectorAll(".dsp:not(.off)").forEach((d) => {
@@ -1572,6 +1582,7 @@ export class JkBatteryCard extends HTMLElement {
       p.ph.remove();
       p.bk.remove();
       if (this._pp === p) this._pp = null;
+      this._visSync();
     };
     if (now || !p.ph.isConnected) {
       end();
@@ -1788,8 +1799,17 @@ export class JkBatteryCard extends HTMLElement {
     box._t = setTimeout(back, 8000);
   }
 
+  // the card must not get shorter while it is being refreshed, not even for a moment: on iPhone, a page that shrinks under the scroll
+  // position pulls the view up and leaves it there. The height is released after the new content has been laid out and painted.
+  _holdHeight() {
+    const h = this.offsetHeight;
+    if (h) this.style.minHeight = h + "px";
+    cancelAnimationFrame(this._hr);
+    this._hr = requestAnimationFrame(() => (this._hr = requestAnimationFrame(() => (this.style.minHeight = ""))));
+  }
+
   _update() {
-    if (!this._built || !this._hass || (ST.editing > 0 && this._shown) || this._vis === false) return;
+    if (!this._built || !this._hass || (ST.editing > 0 && this._shown) || this._hidden()) return;
     ST.lang = this._lang || ST.lang;
     const d = (this._data = this._compute());
     const sig = this._hass
@@ -1803,9 +1823,9 @@ export class JkBatteryCard extends HTMLElement {
       : "";
     if (sig && sig === this._dsig && this._shown && !this._pop && !this._pp) return;
     this._dsig = sig;
+    this._holdHeight();
     this._updSimple(d);
     this._updVictron();
-    this.style.minHeight = "";
     this._shown = true;
   }
 }
