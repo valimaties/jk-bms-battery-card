@@ -28,8 +28,8 @@ export class JkBatteryCard extends HTMLElement {
       batteries: bats.length
         ? bats
         : [
-            { name: "Bat. Old", entity_base: "jk_bms_bms0" },
-            { name: "Bat. New", entity_base: "jk_bms_bms1" },
+            { name: "Battery 1", entity_base: "jk_bms_bms0" },
+            { name: "Battery 2", entity_base: "jk_bms_bms1" },
           ],
       victron: hass ? discoverVictron(hass) : {},
     };

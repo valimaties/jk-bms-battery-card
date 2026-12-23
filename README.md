@@ -213,10 +213,10 @@ Victron is **optional and tested only with Venus OS** (Cerbo / GX / Raspberry Pi
 
 ```yaml
 victron:
-  soc: sensor.victron_mqtt_battery_290_battery_soc
-  voltage: sensor.victron_mqtt_battery_290_battery_voltage
-  current: sensor.victron_mqtt_battery_290_battery_current
-  power: sensor.victron_mqtt_battery_290_battery_power
+  soc: sensor.victron_mqtt_battery_1_battery_soc
+  voltage: sensor.victron_mqtt_battery_1_battery_voltage
+  current: sensor.victron_mqtt_battery_1_battery_current
+  power: sensor.victron_mqtt_battery_1_battery_power
   # also: time_to_go, battery_state, multiplus_voltage, inverter_state, system_state,
   #       dc_temp, consumed_ah, cycles, last_full_charge, alarm_low_battery
 ```
