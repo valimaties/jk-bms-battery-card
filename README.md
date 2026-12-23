@@ -19,6 +19,7 @@ Balancing: the highest cell gives to the lowest one and the two are joined by a 
 - **No name, no label**: a battery without a display name shows no name (the group list and the messages still use its entity name).
 - **Victron, consumed since full**: a new tile for the `consumed_amphours` sensor (the Ah taken out since the last full charge), next to *Total consumed*.
 - **Cycles · SOH** moved right after *Remaining*.
+- **Enlarged views keep updating**: with the pack or the screen enlarged, rotating the phone no longer freezes the values and the animations (issue #12).
 
 ## What's new in 1.0.4
 

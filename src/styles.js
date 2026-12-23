@@ -2450,7 +2450,9 @@ export const CSS = `
     box-sizing: border-box;
   }
   .dpopbk .dp {
-    width: min(94vw, 980px);
+    /* never wider than what fits in the height too (a phone in landscape): the screen is 610 x 423, plus the hint under it */
+    width: min(94vw, 980px, calc((100vh - 72px) * 1.44));
+    width: min(94vw, 980px, calc((100dvh - 72px) * 1.44));
     background: none;
     border: 0;
     padding: 0;
@@ -2570,6 +2572,7 @@ export const CSS = `
   }
   .ppopbk .pp {
     width: min(96vw, calc((100vh - 48px) * 1.85));
+    width: min(96vw, calc((100dvh - 48px) * 1.85));
   }
   .ppopbk .pk2 {
     width: 100%;

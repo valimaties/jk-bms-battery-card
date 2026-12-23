@@ -4134,7 +4134,9 @@
     box-sizing: border-box;
   }
   .dpopbk .dp {
-    width: min(94vw, 980px);
+    /* never wider than what fits in the height too (a phone in landscape): the screen is 610 x 423, plus the hint under it */
+    width: min(94vw, 980px, calc((100vh - 72px) * 1.44));
+    width: min(94vw, 980px, calc((100dvh - 72px) * 1.44));
     background: none;
     border: 0;
     padding: 0;
@@ -4254,6 +4256,7 @@
   }
   .ppopbk .pp {
     width: min(96vw, calc((100vh - 48px) * 1.85));
+    width: min(96vw, calc((100dvh - 48px) * 1.85));
   }
   .ppopbk .pk2 {
     width: 100%;
@@ -4678,7 +4681,7 @@
     }
     set hass(h) {
       this._hass = h;
-      if (ST.editing > 0 && this._shown || this._pvw || this._vis === false) return;
+      if (ST.editing > 0 && this._shown || this._pvw || this._hidden()) return;
       const nl = this._wantLang(h);
       if (nl !== this._lang) {
         this._setLang(nl);
@@ -4708,8 +4711,7 @@
           const v = es[es.length - 1].isIntersecting;
           if (v !== this._vis) {
             this._vis = v;
-            this.classList.toggle("offscreen", !v);
-            if (v) this._wake();
+            this._visSync();
           }
         });
         this._io.observe(this);
@@ -4726,6 +4728,15 @@
       const root = this.shadowRoot || this.attachShadow({ mode: "open" });
       root.innerHTML = `<style>.pv{padding:16px;color:var(--secondary-text-color,#9b9b9b);font-size:13px}.pv b{display:block;color:var(--primary-text-color,#e1e1e1);font-size:16px;margin-bottom:4px}</style><ha-card>
       <div class="pv"><b>${this._cfg && this._cfg.title || tt("title_default")}</b>${tt("preview_off")}</div></ha-card>`;
+    }
+    // out of view, unless an enlarged view (pack or screen) is open: that one covers the page while the card's own place in the page can
+    // be anywhere (a rotated screen moves it out of view), so it keeps updating
+    _hidden() {
+      return this._vis === false && !this._pp && !this._pop;
+    }
+    _visSync() {
+      this.classList.toggle("offscreen", this._hidden());
+      if (!this._hidden()) this._wake();
     }
     _wake() {
       if (this._built && this._hass) this._update();
@@ -4834,6 +4845,7 @@
       });
     }
     _afterClose() {
+      this._visSync();
       if (this._langDirty && this._built) {
         this._langDirty = false;
         this._build();
@@ -5674,7 +5686,7 @@
     }
     _elTick(t) {
       this._elT = null;
-      if (ST.editing > 0 || this._vis === false) return;
+      if (ST.editing > 0 || this._hidden()) return;
       if (t - (this._elLast || 0) < (this.classList.contains("lite") ? 85 : 45)) {
         this._elT = requestAnimationFrame((tt2) => this._elTick(tt2));
         return;
@@ -5725,7 +5737,7 @@
     // rhythm of a real discharge: 2-4 quick strikes that weaken, then a pause; the bolt takes a new shape on every strike
     _zapTick() {
       this._zapT = null;
-      if (ST.editing > 0 || this._vis === false) return;
+      if (ST.editing > 0 || this._hidden()) return;
       const now = performance.now();
       let active = false, still = typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
       this.shadowRoot.querySelectorAll(".pk2").forEach((strip) => {
@@ -5792,7 +5804,7 @@
     _ringTick() {
       clearTimeout(this._rgT);
       this._rgT = null;
-      if (!this.shadowRoot || ST.editing > 0 || this._vis === false) return;
+      if (!this.shadowRoot || ST.editing > 0 || this._hidden()) return;
       const now = performance.now();
       let next = Infinity;
       this.shadowRoot.querySelectorAll(".dsp:not(.off)").forEach((d) => {
@@ -5878,6 +5890,7 @@
         p.ph.remove();
         p.bk.remove();
         if (this._pp === p) this._pp = null;
+        this._visSync();
       };
       if (now || !p.ph.isConnected) {
         end();
@@ -6072,7 +6085,7 @@
       box._t = setTimeout(back, 8e3);
     }
     _update() {
-      if (!this._built || !this._hass || ST.editing > 0 && this._shown || this._vis === false) return;
+      if (!this._built || !this._hass || ST.editing > 0 && this._shown || this._hidden()) return;
       ST.lang = this._lang || ST.lang;
       const d = this._data = this._compute();
       const sig = this._hass ? Object.values(this._cfg.victron || {}).concat((this._cfg.batteries || []).map((b) => this._id(b, "heating", "switch"))).map((id) => {
