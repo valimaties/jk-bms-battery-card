@@ -2104,12 +2104,16 @@ export const CSS = `
   }
   .ov .hd2 {
     position: absolute;
-    left: 34px;
+    left: 4px;
     top: 0.4cqw;
     display: flex;
     align-items: center;
     gap: 8px;
     max-width: 60%;
+    line-height: 1.2; /* the space above the screen is small; the line height of the page would make the badge reach it */
+  }
+  .ov .hd2 .chip {
+    padding: 2px 9px;
   }
   .ov .pksel option {
     background: var(--card-background-color, #1c1c1c);
@@ -2176,7 +2180,7 @@ export const CSS = `
     .ov .hd2 {
       position: static;
       order: -1;
-      margin-left: 30px;
+      margin: 0 34px 0 4px;
       max-width: 100%;
     }
     .ov .pkname {
@@ -2467,6 +2471,9 @@ export const CSS = `
   .dpsvg .gl {
     opacity: 0.45;
   }
+  :host(.nores) .pk2 .tr {
+    display: none !important;
+  }
   :host(.noglare) .gl {
     display: none;
   }
@@ -2540,8 +2547,8 @@ export const CSS = `
   }
   .zoom {
     position: absolute;
-    top: 8px;
-    left: 8px;
+    top: -10px; /* in the corner of the card, not of the picture */
+    right: -10px;
     z-index: 2;
     width: 28px;
     height: 28px;
@@ -2577,6 +2584,37 @@ export const CSS = `
   .ppopbk .pk2 {
     width: 100%;
     background: var(--card-background-color, #1c1c1c);
+  }
+  /* a phone held upright: the popup counts as a narrow card, so it gets the same stacked layout (name, battery, numbers under it) */
+  @media (orientation: portrait) {
+    .ppopbk .pp {
+      container: pkw/inline-size;
+      width: min(96vw, calc((100dvh - 48px) * 0.8));
+    }
+  }
+  /* a phone held sideways: the wide layout, with the texts scaling with the picture (their minimum sizes are too big for it) */
+  @media (orientation: landscape) {
+    /* the cell resistances, hidden on a narrow card, have room here */
+    .ppopbk .pk2 .tr {
+      display: inline;
+    }
+    @container pk (max-width: 699px) {
+      .ppopbk .ov .pkname {
+        font-size: 2.6cqw;
+      }
+      .ppopbk .ov .hd2 .chip,
+      .ppopbk .ov .pksel {
+        font-size: 2cqw;
+        padding: 0.2cqw 1.2cqw;
+      }
+      .ppopbk .ov .bg .l {
+        font-size: 1.5cqw;
+        letter-spacing: 0;
+      }
+      .ppopbk .ov .bg b {
+        font-size: 3cqw;
+      }
+    }
   }
   .dpopbk .dp {
     position: relative;

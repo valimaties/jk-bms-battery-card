@@ -283,6 +283,7 @@ export class JkBatteryCard extends HTMLElement {
     this._closeDisp();
     this._closePack(true);
     this.classList.toggle("noglare", c.glare === false);
+    this.classList.toggle("nores", c.cell_resistance === false);
     this.classList.toggle("btnmain", c.button_all_pages === false);
     this.classList.toggle("lite", this._isLite());
     this._dsig = null;
@@ -723,7 +724,7 @@ export class JkBatteryCard extends HTMLElement {
         cls[k].classList.toggle("bal", pair.includes(k));
         cls[k].classList.toggle("donor", k === don);
         cls[k].classList.toggle("recv", k === rec);
-        cls[k].querySelector("title").textContent = `#${k + 1} · ${fmt(v, 3)} V · ${fmtRb(b, b.res[k])}`;
+        cls[k].querySelector("title").textContent = `#${k + 1} · ${fmt(v, 3)} V${this._cfg.cell_resistance === false ? "" : " · " + fmtRb(b, b.res[k])}`;
       }
       strip._id = i;
       strip._zp =
@@ -1798,6 +1799,15 @@ export class JkBatteryCard extends HTMLElement {
     box._t = setTimeout(back, 8000);
   }
 
+  // the card must not get shorter while it is being refreshed, not even for a moment: on iPhone, a page that shrinks under the scroll
+  // position pulls the view up and leaves it there. The height is released after the new content has been laid out and painted.
+  _holdHeight() {
+    const h = this.offsetHeight;
+    if (h) this.style.minHeight = h + "px";
+    cancelAnimationFrame(this._hr);
+    this._hr = requestAnimationFrame(() => (this._hr = requestAnimationFrame(() => (this.style.minHeight = ""))));
+  }
+
   _update() {
     if (!this._built || !this._hass || (ST.editing > 0 && this._shown) || this._hidden()) return;
     ST.lang = this._lang || ST.lang;
@@ -1813,9 +1823,9 @@ export class JkBatteryCard extends HTMLElement {
       : "";
     if (sig && sig === this._dsig && this._shown && !this._pop && !this._pp) return;
     this._dsig = sig;
+    this._holdHeight();
     this._updSimple(d);
     this._updVictron();
-    this.style.minHeight = "";
     this._shown = true;
   }
 }

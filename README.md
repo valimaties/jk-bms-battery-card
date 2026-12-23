@@ -20,6 +20,10 @@ Balancing: the highest cell gives to the lowest one and the two are joined by a 
 - **Victron, consumed since full**: a new tile for the `consumed_amphours` sensor (the Ah taken out since the last full charge), next to *Total consumed*.
 - **Cycles · SOH** moved right after *Remaining*.
 - **Enlarged views keep updating**: with the pack or the screen enlarged, rotating the phone no longer freezes the values and the animations (issue #12).
+- **Enlarged pack on a phone**: held upright it uses the stacked layout (name, battery, numbers under it); held sideways the texts scale with the picture and the cell resistances are shown too.
+- **iPhone**: the dashboard should no longer jump back up while you scroll below the battery cards (the card keeps its height while it refreshes).
+- **Magnifier button** moved to the top right, so the battery name and the state badge start at the left edge; the badge no longer reaches the BMS screen.
+- **`cell_resistance: false`** hides the cell resistances (also a checkbox in the card editor).
 
 ## What's new in 1.0.4
 
@@ -110,6 +114,7 @@ batteries:
 | `view_page` | `group` | With `view: screen`: `group` (main screen) or `cells` (screen with the cell voltages). Add the card twice to show both |
 | `screen_cells` | `false` | With `view: screen`: also draws the cells screen under the main screen (one card instead of two); the PACKS page is then switched off |
 | `button_all_pages` | `true` | `false` draws the round display button only on the main page of the screen (not on the cells page) |
+| `cell_resistance` | `true` | `false` hides the cell resistances, on the battery drawing and in the cell tooltip |
 | `glare` | `true` | Light reflection on the BMS screen |
 | `language` | `auto` | `auto` (Home Assistant language) or `en` `fr` `de` `it` `es` `ro` |
 | `performance` | `auto` | `auto` (light on touch / weak devices), `full`, `lite` |

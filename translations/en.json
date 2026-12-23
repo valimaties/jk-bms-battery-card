@@ -134,6 +134,7 @@
   "ek_total_runtime_formatted": "Total runtime",
   "ek_charge_status": "Charge status",
   "ek_operation_status": "Operation status",
+  "lbl_cellres": "Show cell resistances",
   "lbl_glare": "Light reflection on the BMS screen",
   "lbl_btnall": "Show the round display button on every page of the screen (otherwise only on the main page)",
   "ed_advanced": "Advanced settings",

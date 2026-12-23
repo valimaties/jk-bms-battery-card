@@ -142,6 +142,7 @@
     ek_total_runtime_formatted: "Gesamtlaufzeit",
     ek_charge_status: "Ladestatus",
     ek_operation_status: "Betriebsstatus",
+    lbl_cellres: "Zellwiderst\xE4nde anzeigen",
     lbl_glare: "Lichtreflexion auf dem BMS-Display",
     lbl_btnall: "Runden Display-Knopf auf allen Seiten des Bildschirms zeigen (sonst nur auf der Hauptseite)",
     ed_advanced: "Erweiterte Einstellungen",
@@ -346,6 +347,7 @@
     ek_total_runtime_formatted: "Total runtime",
     ek_charge_status: "Charge status",
     ek_operation_status: "Operation status",
+    lbl_cellres: "Show cell resistances",
     lbl_glare: "Light reflection on the BMS screen",
     lbl_btnall: "Show the round display button on every page of the screen (otherwise only on the main page)",
     ed_advanced: "Advanced settings",
@@ -550,6 +552,7 @@
     ek_total_runtime_formatted: "Tiempo total de funcionamiento",
     ek_charge_status: "Estado de carga (estado)",
     ek_operation_status: "Estado de funcionamiento",
+    lbl_cellres: "Mostrar las resistencias de las celdas",
     lbl_glare: "Reflejo de luz en la pantalla BMS",
     lbl_btnall: "Mostrar el bot\xF3n redondo de la pantalla en todas las p\xE1ginas (si no, solo en la principal)",
     ed_advanced: "Ajustes avanzados",
@@ -754,6 +757,7 @@
     ek_total_runtime_formatted: "Dur\xE9e de fonctionnement totale",
     ek_charge_status: "\xC9tat de charge (statut)",
     ek_operation_status: "\xC9tat de fonctionnement",
+    lbl_cellres: "Afficher les r\xE9sistances des cellules",
     lbl_glare: "Reflet de lumi\xE8re sur l'\xE9cran BMS",
     lbl_btnall: "Afficher le bouton rond de l'\xE9cran sur toutes les pages (sinon seulement sur la page principale)",
     ed_advanced: "R\xE9glages avanc\xE9s",
@@ -958,6 +962,7 @@
     ek_total_runtime_formatted: "Tempo di funzionamento totale",
     ek_charge_status: "Stato di carica (stato)",
     ek_operation_status: "Stato di funzionamento",
+    lbl_cellres: "Mostra le resistenze delle celle",
     lbl_glare: "Riflesso di luce sullo schermo BMS",
     lbl_btnall: "Mostra il pulsante rotondo dello schermo in tutte le pagine (altrimenti solo nella principale)",
     ed_advanced: "Impostazioni avanzate",
@@ -1162,6 +1167,7 @@
     ek_total_runtime_formatted: "Timp total de func\u021Bionare",
     ek_charge_status: "Stare \xEEnc\u0103rcare",
     ek_operation_status: "Stare func\u021Bionare",
+    lbl_cellres: "Afi\u0219eaz\u0103 rezisten\u021Bele celulelor",
     lbl_glare: "Reflexia de lumin\u0103 pe ecranul BMS",
     lbl_btnall: "Arat\u0103 butonul rotund al display-ului pe toate paginile ecranului (altfel doar pe pagina principal\u0103)",
     ed_advanced: "Set\u0103ri avansate",
@@ -3788,12 +3794,16 @@
   }
   .ov .hd2 {
     position: absolute;
-    left: 34px;
+    left: 4px;
     top: 0.4cqw;
     display: flex;
     align-items: center;
     gap: 8px;
     max-width: 60%;
+    line-height: 1.2; /* the space above the screen is small; the line height of the page would make the badge reach it */
+  }
+  .ov .hd2 .chip {
+    padding: 2px 9px;
   }
   .ov .pksel option {
     background: var(--card-background-color, #1c1c1c);
@@ -3860,7 +3870,7 @@
     .ov .hd2 {
       position: static;
       order: -1;
-      margin-left: 30px;
+      margin: 0 34px 0 4px;
       max-width: 100%;
     }
     .ov .pkname {
@@ -4151,6 +4161,9 @@
   .dpsvg .gl {
     opacity: 0.45;
   }
+  :host(.nores) .pk2 .tr {
+    display: none !important;
+  }
   :host(.noglare) .gl {
     display: none;
   }
@@ -4224,8 +4237,8 @@
   }
   .zoom {
     position: absolute;
-    top: 8px;
-    left: 8px;
+    top: -10px; /* in the corner of the card, not of the picture */
+    right: -10px;
     z-index: 2;
     width: 28px;
     height: 28px;
@@ -4261,6 +4274,37 @@
   .ppopbk .pk2 {
     width: 100%;
     background: var(--card-background-color, #1c1c1c);
+  }
+  /* a phone held upright: the popup counts as a narrow card, so it gets the same stacked layout (name, battery, numbers under it) */
+  @media (orientation: portrait) {
+    .ppopbk .pp {
+      container: pkw/inline-size;
+      width: min(96vw, calc((100dvh - 48px) * 0.8));
+    }
+  }
+  /* a phone held sideways: the wide layout, with the texts scaling with the picture (their minimum sizes are too big for it) */
+  @media (orientation: landscape) {
+    /* the cell resistances, hidden on a narrow card, have room here */
+    .ppopbk .pk2 .tr {
+      display: inline;
+    }
+    @container pk (max-width: 699px) {
+      .ppopbk .ov .pkname {
+        font-size: 2.6cqw;
+      }
+      .ppopbk .ov .hd2 .chip,
+      .ppopbk .ov .pksel {
+        font-size: 2cqw;
+        padding: 0.2cqw 1.2cqw;
+      }
+      .ppopbk .ov .bg .l {
+        font-size: 1.5cqw;
+        letter-spacing: 0;
+      }
+      .ppopbk .ov .bg b {
+        font-size: 3cqw;
+      }
+    }
   }
   .dpopbk .dp {
     position: relative;
@@ -4882,6 +4926,7 @@
       this._closeDisp();
       this._closePack(true);
       this.classList.toggle("noglare", c.glare === false);
+      this.classList.toggle("nores", c.cell_resistance === false);
       this.classList.toggle("btnmain", c.button_all_pages === false);
       this.classList.toggle("lite", this._isLite());
       this._dsig = null;
@@ -5215,7 +5260,7 @@
           cls[k].classList.toggle("bal", pair.includes(k));
           cls[k].classList.toggle("donor", k === don);
           cls[k].classList.toggle("recv", k === rec);
-          cls[k].querySelector("title").textContent = `#${k + 1} \xB7 ${fmt(v, 3)} V \xB7 ${fmtRb(b, b.res[k])}`;
+          cls[k].querySelector("title").textContent = `#${k + 1} \xB7 ${fmt(v, 3)} V${this._cfg.cell_resistance === false ? "" : " \xB7 " + fmtRb(b, b.res[k])}`;
         }
         strip._id = i;
         strip._zp = don >= 0 ? { a: [+cls[don].dataset.lx, +cls[don].dataset.ly], b: [+cls[rec].dataset.lx, +cls[rec].dataset.ly] } : null;
@@ -6084,6 +6129,14 @@
       };
       box._t = setTimeout(back, 8e3);
     }
+    // the card must not get shorter while it is being refreshed, not even for a moment: on iPhone, a page that shrinks under the scroll
+    // position pulls the view up and leaves it there. The height is released after the new content has been laid out and painted.
+    _holdHeight() {
+      const h = this.offsetHeight;
+      if (h) this.style.minHeight = h + "px";
+      cancelAnimationFrame(this._hr);
+      this._hr = requestAnimationFrame(() => this._hr = requestAnimationFrame(() => this.style.minHeight = ""));
+    }
     _update() {
       if (!this._built || !this._hass || ST.editing > 0 && this._shown || this._hidden()) return;
       ST.lang = this._lang || ST.lang;
@@ -6094,9 +6147,9 @@
       }).join("|") + JSON.stringify(d) : "";
       if (sig && sig === this._dsig && this._shown && !this._pop && !this._pp) return;
       this._dsig = sig;
+      this._holdHeight();
       this._updSimple(d);
       this._updVictron();
-      this.style.minHeight = "";
       this._shown = true;
     }
   };
@@ -6802,7 +6855,8 @@
       </select>
     </label>
     <label class="chk"><input class="f-glare" type="checkbox"> ${tt("lbl_glare")}</label>
-    <label class="chk"><input class="f-btnall" type="checkbox"> ${tt("lbl_btnall")}</label>`;
+    <label class="chk"><input class="f-btnall" type="checkbox"> ${tt("lbl_btnall")}</label>
+    <label class="chk"><input class="f-cellres" type="checkbox"> ${tt("lbl_cellres")}</label>`;
       const q2 = (k) => slot.querySelector(k);
       q2(".f-title").value = c0.title || "";
       q2(".f-lang").value = c0.language || "auto";
@@ -6811,6 +6865,12 @@
       q2(".f-btnall").onchange = (ev) => {
         if (ev.target.checked) delete this._config.button_all_pages;
         else this._config.button_all_pages = false;
+        this._emit();
+      };
+      q2(".f-cellres").checked = c0.cell_resistance !== false;
+      q2(".f-cellres").onchange = (ev) => {
+        if (ev.target.checked) delete this._config.cell_resistance;
+        else this._config.cell_resistance = false;
         this._emit();
       };
       q2(".f-perf").value = c0.performance || "auto";

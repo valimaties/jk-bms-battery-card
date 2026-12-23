@@ -134,6 +134,7 @@
   "ek_total_runtime_formatted": "Tempo di funzionamento totale",
   "ek_charge_status": "Stato di carica (stato)",
   "ek_operation_status": "Stato di funzionamento",
+  "lbl_cellres": "Mostra le resistenze delle celle",
   "lbl_glare": "Riflesso di luce sullo schermo BMS",
   "lbl_btnall": "Mostra il pulsante rotondo dello schermo in tutte le pagine (altrimenti solo nella principale)",
   "ed_advanced": "Impostazioni avanzate",
