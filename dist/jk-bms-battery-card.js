@@ -1,6 +1,6 @@
 (() => {
   // src/version.js
-  var VERSION = true ? "1.0.5" : "dev";
+  var VERSION = true ? "1.0.6" : "dev";
 
   // src/state.js
   var ST = { lang: "en", editing: 0, langList: null };
@@ -38,7 +38,6 @@
     a_temp: "{name}: Temperatur {t}\xB0",
     lowbat_warn: "Warnung: Batterie schwach",
     group_name: "Gruppe \xB7 {n} Batterien",
-    popup_hint: "Untere Taste: Display ein / aus \xB7 die Reiter und die Batteriesymbole wechseln die Seite \xB7 Klick daneben oder Esc: schlie\xDFen",
     sw_charge: "Laden",
     sw_discharge: "Entladen",
     sw_balance: "Balancing",
@@ -169,6 +168,12 @@
     scr_st_name: "Batteriename",
     scr_st_cells: "Zellen",
     scr_st_rows: "Zellenanordnung",
+    scr_st_ver: "Bildschirmversion",
+    sver_1: "v1 (breiter Rahmen)",
+    sver_2: "v2 (schmaler Rahmen)",
+    lbl_zoompos: "Position der Lupe",
+    pos_right: "Rechts",
+    pos_left: "Links",
     scr_st_btn: "Knopf auf allen Seiten",
     scr_st_cells2: "Zellenbildschirm darunter",
     scr_st_save: "Im Dashboard speichern",
@@ -243,7 +248,6 @@
     a_temp: "{name}: temperature {t}\xB0",
     lowbat_warn: "low battery warning",
     group_name: "Group \xB7 {n} batteries",
-    popup_hint: "Bottom button: turn the screen on / off \xB7 the tabs and the battery icons change the page \xB7 click outside or Esc: close",
     sw_charge: "Charging",
     sw_discharge: "Discharging",
     sw_balance: "Balancing",
@@ -374,6 +378,12 @@
     scr_st_name: "Battery name",
     scr_st_cells: "Cells",
     scr_st_rows: "Cell layout",
+    scr_st_ver: "Screen version",
+    sver_1: "v1 (wide frame)",
+    sver_2: "v2 (narrow frame)",
+    lbl_zoompos: "Zoom button position",
+    pos_right: "Right",
+    pos_left: "Left",
     scr_st_btn: "Button on every page",
     scr_st_cells2: "Cells screen below",
     scr_st_save: "Save to dashboard",
@@ -448,7 +458,6 @@
     a_temp: "{name}: temperatura {t}\xB0",
     lowbat_warn: "aviso de bater\xEDa baja",
     group_name: "Grupo \xB7 {n} bater\xEDas",
-    popup_hint: "Bot\xF3n inferior: enciende / apaga la pantalla \xB7 las pesta\xF1as y los iconos de bater\xEDa cambian de p\xE1gina \xB7 clic fuera o Esc: cerrar",
     sw_charge: "Carga",
     sw_discharge: "Descarga",
     sw_balance: "Balanceo",
@@ -579,6 +588,12 @@
     scr_st_name: "Nombre de la bater\xEDa",
     scr_st_cells: "Celdas",
     scr_st_rows: "Disposici\xF3n de las celdas",
+    scr_st_ver: "Versi\xF3n de la pantalla",
+    sver_1: "v1 (marco ancho)",
+    sver_2: "v2 (marco estrecho)",
+    lbl_zoompos: "Posici\xF3n de la lupa",
+    pos_right: "Derecha",
+    pos_left: "Izquierda",
     scr_st_btn: "Bot\xF3n en todas las p\xE1ginas",
     scr_st_cells2: "Pantalla de celdas debajo",
     scr_st_save: "Guardar en el panel",
@@ -653,7 +668,6 @@
     a_temp: "{name} : temp\xE9rature {t}\xB0",
     lowbat_warn: "avertissement batterie faible",
     group_name: "Groupe \xB7 {n} batteries",
-    popup_hint: "Bouton du bas : allumer / \xE9teindre l'\xE9cran \xB7 les onglets et les ic\xF4nes de batterie changent de page \xB7 clic \xE0 l'ext\xE9rieur ou \xC9chap : fermer",
     sw_charge: "Charge",
     sw_discharge: "D\xE9charge",
     sw_balance: "\xC9quilibrage",
@@ -784,6 +798,12 @@
     scr_st_name: "Nom de la batterie",
     scr_st_cells: "Cellules",
     scr_st_rows: "Disposition des cellules",
+    scr_st_ver: "Version de l\u2019\xE9cran",
+    sver_1: "v1 (cadre large)",
+    sver_2: "v2 (cadre fin)",
+    lbl_zoompos: "Position de la loupe",
+    pos_right: "Droite",
+    pos_left: "Gauche",
     scr_st_btn: "Bouton sur toutes les pages",
     scr_st_cells2: "\xC9cran des cellules dessous",
     scr_st_save: "Enregistrer dans le tableau de bord",
@@ -858,7 +878,6 @@
     a_temp: "{name}: temperatura {t}\xB0",
     lowbat_warn: "avviso batteria scarica",
     group_name: "Gruppo \xB7 {n} batterie",
-    popup_hint: "Pulsante in basso: accende / spegne lo schermo \xB7 le schede e le icone delle batterie cambiano pagina \xB7 clic all'esterno o Esc: chiudi",
     sw_charge: "Carica",
     sw_discharge: "Scarica",
     sw_balance: "Bilanciamento",
@@ -989,6 +1008,12 @@
     scr_st_name: "Nome della batteria",
     scr_st_cells: "Celle",
     scr_st_rows: "Disposizione delle celle",
+    scr_st_ver: "Versione dello schermo",
+    sver_1: "v1 (cornice larga)",
+    sver_2: "v2 (cornice sottile)",
+    lbl_zoompos: "Posizione della lente",
+    pos_right: "Destra",
+    pos_left: "Sinistra",
     scr_st_btn: "Pulsante su tutte le pagine",
     scr_st_cells2: "Schermata celle sotto",
     scr_st_save: "Salva nella dashboard",
@@ -1063,7 +1088,6 @@
     a_temp: "{name}: temperatur\u0103 {t}\xB0",
     lowbat_warn: "aten\u021Bionare baterie desc\u0103rcat\u0103",
     group_name: "Grup \xB7 {n} baterii",
-    popup_hint: "Butonul de jos: aprinde / stinge ecranul \xB7 tab-urile \u0219i bateriile schimb\u0103 pagina \xB7 click \xEEn afar\u0103 sau Esc: \xEEnchide",
     sw_charge: "\xCEnc\u0103rcare",
     sw_discharge: "Desc\u0103rcare",
     sw_balance: "Balansare",
@@ -1194,6 +1218,12 @@
     scr_st_name: "Numele bateriei",
     scr_st_cells: "Celule",
     scr_st_rows: "Aranjarea celulelor",
+    scr_st_ver: "Versiunea ecranului",
+    sver_1: "v1 (ram\u0103 lat\u0103)",
+    sver_2: "v2 (ram\u0103 \xEEngust\u0103)",
+    lbl_zoompos: "Pozi\u021Bia butonului de m\u0103rire",
+    pos_right: "Dreapta",
+    pos_left: "St\xE2nga",
     scr_st_btn: "Buton pe toate paginile",
     scr_st_cells2: "Ecran cu celule dedesubt",
     scr_st_save: "Salveaz\u0103 \xEEn dashboard",
@@ -1305,7 +1335,7 @@
   </div>
   </div>`;
   }
-  function packSvg(n, id, np = 1, layout = "top-left", rows = 2, nt = 0, screenOnly = false) {
+  function packSvg(n, id, np = 1, layout = "top-left", rows = 2, nt = 0, screenOnly = false, slim = false) {
     const { W, H, wh } = PK, per = rows === 1 ? n : Math.ceil(n / 2), xl = 236, xr = 834, slot = (xr - xl) / Math.max(8, per), xe = xl + per * slot, cw = slot * 0.9, ch = 165, dep = 40, f = 0.94, vx = (xl + xe) / 2, rowY = rows === 1 ? [H / 2 - (ch + 33 - dep) / 2] : [58, 314];
     const startRow = rows === 1 ? 0 : /^bottom/.test(layout) ? 1 : 0, fromLeft = rows === 1 || !/right$/.test(layout);
     const kOf = (row, j) => row === startRow ? fromLeft ? j : per - 1 - j : per + (fromLeft ? per - 1 - j : j);
@@ -1547,16 +1577,19 @@
       <label><span data-tr="scr_st_name|">${tt("scr_st_name")}</span><input data-s="name" type="text"></label>
       <label><span data-tr="scr_st_cells|">${tt("scr_st_cells")}</span><select data-s="cells"><option value="16">16</option><option value="8">8</option></select></label>
       <label data-s-row="rows"><span data-tr="scr_st_rows|">${tt("scr_st_rows")}</span><select data-s="rows"><option value="2">${tt("ed_rows_2")}</option><option value="1">${tt("ed_rows_1")}</option></select></label>
+      <label><span data-tr="scr_st_ver|">${tt("scr_st_ver")}</span><select data-s="sver"><option value="1">v1</option><option value="2">v2</option></select></label>
       <label class="stgc"><input data-s="btn" type="checkbox"><span data-tr="scr_st_btn|">${tt("scr_st_btn")}</span></label>
       <label class="stgc" data-s-row="cells2"><input data-s="cells2" type="checkbox"><span data-tr="scr_st_cells2|">${tt("scr_st_cells2")}</span></label>
       <div class="stgb"><button data-s="save" type="button" data-tr="scr_st_save|">${tt("scr_st_save")}</button><span class="stgm" data-s="msg"></span></div>
     </div>
   </foreignObject>`;
-    const dsp = `<g class="dsp" data-d="dsp" transform="translate(-246 44) scale(.4)">
+    const fr = slim ? 'x="45" y="47" width="523" height="352"' : 'x="1.5" y="1.5" width="607" height="420"';
+    const place = slim ? ' transform="translate(-266.3 27.3) scale(.4644)"' : ' transform="translate(-246 44) scale(.4)"';
+    const dsp = `<g class="dsp" data-d="dsp"${place}>
     <title>${tt("screen_tip")}</title><clipPath id="dc${id}">
-      <rect x="1.5" y="1.5" width="607" height="420" rx="34.5"/>
+      <rect ${fr} rx="34.5"/>
     </clipPath>
-  <rect x="1.5" y="1.5" width="607" height="420" rx="34.5" fill="#0b0c0e" stroke="#30343a" stroke-width="3"/>
+  <rect ${fr} rx="34.5" fill="#0b0c0e" stroke="#30343a" stroke-width="3"/>
   <rect class="scr" x="90" y="92" width="433" height="243" fill="#0a0c0e"/>
   <g class="dsc" transform="translate(90 92)" font-family="Roboto,Arial,sans-serif">
     <g class="pg pg-group">
@@ -1581,7 +1614,7 @@
     <g class="pg pg-cells">${cellsPage}</g>
     <g class="pg pg-settings">${settingsPage}</g>
     </g>
-  <g class="pwr">
+  <g class="pwr"${slim ? ' transform="translate(305 367) scale(.74) translate(-305 -379)"' : ""}>
     <title>${tt("pwr_tip")}</title>
     <defs><linearGradient id="pm${id}" x1="0" y1="0" x2="1" y2="1">
         <stop offset="0" stop-color="#f4f6f8"/>
@@ -1629,7 +1662,7 @@
     <stop offset="1" stop-color="#fff" stop-opacity=".005"/>
   </linearGradient>`;
     if (screenOnly)
-      return `<svg class="dpsvg" viewBox="0 0 610 423"><defs>${gg}</defs>${dsp.replace(' transform="translate(-246 44) scale(.4)"', "")}<text class="scrname" x="305" y="62" text-anchor="middle" font-size="24" letter-spacing="1.2" fill="#69727d" font-family="Roboto,Arial,sans-serif"></text></svg>`;
+      return `<svg class="dpsvg" viewBox="${slim ? "43.5 45.5 526 355" : "0 0 610 423"}"><defs>${gg}</defs>${dsp.replace(place, "")}<text class="scrname" x="${slim ? 306.5 : 305}" y="${slim ? 77 : 62}" text-anchor="middle" font-size="${slim ? 22 : 24}" letter-spacing="1.2" fill="#69727d" font-family="Roboto,Arial,sans-serif"></text></svg>`;
     const defs = gg + `<filter id="sh${id}" x="-20%" y="-20%" width="140%" height="140%">
     <feGaussianBlur stdDeviation="5"/>
   </filter><filter id="zg${id}" x="-30%" y="-80%" width="160%" height="260%">
@@ -4144,13 +4177,18 @@
     box-sizing: border-box;
   }
   .dpopbk .dp {
-    /* never wider than what fits in the height too (a phone in landscape): the screen is 610 x 423, plus the hint under it */
-    width: min(94vw, 980px, calc((100vh - 72px) * 1.44));
-    width: min(94vw, 980px, calc((100dvh - 72px) * 1.44));
+    /* never wider than what fits in the height too (a phone in landscape): the screen is 610 x 423 */
+    width: min(94vw, 980px, calc((100vh - 32px) * 1.44));
+    width: min(94vw, 980px, calc((100dvh - 32px) * 1.44));
     background: none;
     border: 0;
     padding: 0;
     container-type: normal;
+  }
+  /* screen version 2 (narrow frame): 526 x 355 */
+  .dpopbk .dp.slim {
+    width: min(94vw, 980px, calc((100vh - 32px) * 1.482));
+    width: min(94vw, 980px, calc((100dvh - 32px) * 1.482));
   }
   .dpsvg {
     width: 100%;
@@ -4171,12 +4209,6 @@
     fill: #000;
     stroke: #3a3f46;
     stroke-width: 1.1;
-  }
-  .dph {
-    margin-top: 12px;
-    text-align: center;
-    font-size: 12px;
-    color: #9aa4ae;
   }
   :host(.lite) .pk2 .wave {
     animation: none;
@@ -4251,6 +4283,19 @@
     display: flex;
     align-items: center;
     justify-content: center;
+  }
+  /* zoom button on the left (option zoom_button): the name and the badge of the battery move aside for it */
+  :host(.zoomleft) .zoom {
+    right: auto;
+    left: -10px;
+  }
+  :host(.zoomleft) .pkw .ov .hd2 {
+    left: 24px;
+  }
+  @container pkw (max-width:699px) {
+    :host(.zoomleft) .pkw .ov .hd2 {
+      margin: 0 4px 0 24px;
+    }
   }
   .zoom:hover {
     background: rgba(127, 127, 127, 0.32);
@@ -4847,6 +4892,10 @@
       const host = bk.querySelector(".dp") || (bk.classList.contains("scrmini") ? bk : null);
       if (host) host.appendChild(m);
     }
+    // screen version 2: the display with the narrow frame
+    _slim() {
+      return this._cfg.screen_version === 2;
+    }
     _rebuild() {
       const pi = this._pop ? this._pop.i : -1;
       this._build();
@@ -4927,6 +4976,7 @@
       this._closePack(true);
       this.classList.toggle("noglare", c.glare === false);
       this.classList.toggle("nores", c.cell_resistance === false);
+      this.classList.toggle("zoomleft", c.zoom_button === "left");
       this.classList.toggle("btnmain", c.button_all_pages === false);
       this.classList.toggle("lite", this._isLite());
       this._dsig = null;
@@ -5160,7 +5210,7 @@
           const s0 = q("bccells") || (this._pp && this._pp.i === i ? this._pp.strip : null), sg0 = n + "/" + (grp ? grp.order.length : 1) + "/" + lay + "/" + rw + "/" + this._tOf(bcfg);
           if (s0 && s0._n !== sg0) {
             s0._n = sg0;
-            s0.innerHTML = packSvg(n, i, grp ? grp.order.length : 1, lay, rw, this._tOf(bcfg)) + packOverlay(!!grp, bcfg.name || "");
+            s0.innerHTML = packSvg(n, i, grp ? grp.order.length : 1, lay, rw, this._tOf(bcfg), false, this._slim()) + packOverlay(!!grp, bcfg.name || "");
             this._elInit(s0);
             s0.querySelectorAll("[data-mw]").forEach(fitLabel);
             s0.addEventListener("click", (e) => {
@@ -5211,7 +5261,7 @@
         const sig = n + "/" + (grp ? grp.order.length : 1) + "/" + lay + "/" + rw + "/" + this._tOf(bcfg);
         if (strip._n !== sig) {
           strip._n = sig;
-          strip.innerHTML = packSvg(n, i, grp ? grp.order.length : 1, lay, rw, this._tOf(bcfg)) + packOverlay(!!grp, bcfg.name || "");
+          strip.innerHTML = packSvg(n, i, grp ? grp.order.length : 1, lay, rw, this._tOf(bcfg), false, this._slim()) + packOverlay(!!grp, bcfg.name || "");
           this._elInit(strip);
           strip.querySelectorAll("[data-mw]").forEach(fitLabel);
           strip.addEventListener("click", (e) => {
@@ -5498,7 +5548,7 @@
           const page = si === 1 ? "cells" : two ? "group" : this._cfg.view_page === "cells" ? "cells" : "group", sg = n + "/" + (grp ? grp.order.length : 1) + "/" + this._tOf(bcfg) + "/" + page + "/" + si + "/" + two;
           if (strip._n !== sg) {
             strip._n = sg;
-            strip.innerHTML = packSvg(n, i * 2 + si, grp ? grp.order.length : 1, "top-left", 2, this._tOf(bcfg), true);
+            strip.innerHTML = packSvg(n, i * 2 + si, grp ? grp.order.length : 1, "top-left", 2, this._tOf(bcfg), true, this._slim());
             const svg = strip.querySelector("svg");
             svg.querySelectorAll("title").forEach((t) => !t.closest(".pwr") && t.remove());
             svg.querySelectorAll("clipPath rect, .dsp > rect:first-of-type").forEach((e) => {
@@ -5575,6 +5625,15 @@
         v[k] = s.type === "checkbox" ? s.checked : k === "name" || k === "view" ? s.value : +s.value;
         this.shadowRoot.querySelectorAll(".dsp").forEach((d) => this._stgFill(d));
       };
+      const size = (e) => {
+        const s = e.target.closest && e.target.closest(".stg select");
+        const scr = s && s.closest(".dsp").querySelector(".scr");
+        if (!scr) return;
+        const px = Math.max(14, Math.round(12 * scr.getBoundingClientRect().width / 433)) + "px";
+        s.querySelectorAll("option").forEach((o) => o.style.fontSize = px);
+      };
+      root.addEventListener("pointerdown", size);
+      root.addEventListener("focusin", size);
       root.addEventListener("input", on);
       root.addEventListener("change", on);
       root.addEventListener("click", (e) => {
@@ -5600,6 +5659,7 @@
       set("name", v("name", bc.name || ""));
       set("cells", cells);
       set("rows", v("rows", bc.rows === 1 ? 1 : 2));
+      set("sver", v("sver", raw.screen_version === 2 ? 2 : 1));
       set("btn", v("btn", raw.button_all_pages !== false));
       set("cells2", v("cells2", !!raw.screen_cells));
       f.querySelector('[data-s-row="cells2"]').style.display = view === "screen" ? "" : "none";
@@ -5637,6 +5697,10 @@
       else if ("cells2" in p) {
         if (p.cells2) next.screen_cells = true;
         else delete next.screen_cells;
+      }
+      if ("sver" in p) {
+        if (p.sver === 2) next.screen_version = 2;
+        else delete next.screen_version;
       }
       if ("btn" in p) {
         if (p.btn) delete next.button_all_pages;
@@ -5968,10 +6032,9 @@
       this._closeDisp();
       const src = strip.querySelector(".dsp"), bk = html(
         `<div class="dpopbk"><button class="dpx" title="${tt("close")}">\u2715</button>
-          <div class="pk2 dp">
-            <svg class="dpsvg" viewBox="0 0 610 423">
+          <div class="pk2 dp${this._slim() ? " slim" : ""}">
+            <svg class="dpsvg" viewBox="${this._slim() ? "43.5 45.5 526 355" : "0 0 610 423"}">
             </svg>
-            <div class="dph">${tt("popup_hint")}</div>
           </div>
         </div>`
       );
@@ -6847,6 +6910,18 @@
         <option value="cells">${tt("vpage_cells")}</option>
       </select>
     </label>`) : ""}
+    <label class="fld"><span>${tt("scr_st_ver")}</span>
+      <select class="f-sver">
+        <option value="1">${tt("sver_1")}</option>
+        <option value="2">${tt("sver_2")}</option>
+      </select>
+    </label>
+${c0.view === "screen" ? "" : `    <label class="fld"><span>${tt("lbl_zoompos")}</span>
+      <select class="f-zoompos">
+        <option value="right">${tt("pos_right")}</option>
+        <option value="left">${tt("pos_left")}</option>
+      </select>
+    </label>`}
     <label class="fld"><span>${tt("lbl_perf")}</span>
       <select class="f-perf">
         <option value="auto">${tt("perf_auto")}</option>
@@ -6873,6 +6948,20 @@
         else this._config.cell_resistance = false;
         this._emit();
       };
+      q2(".f-sver").value = c0.screen_version === 2 ? "2" : "1";
+      q2(".f-sver").onchange = (e) => {
+        if (e.target.value === "2") this._config.screen_version = 2;
+        else delete this._config.screen_version;
+        this._emit();
+      };
+      if (q2(".f-zoompos")) {
+        q2(".f-zoompos").value = c0.zoom_button === "left" ? "left" : "right";
+        q2(".f-zoompos").onchange = (e) => {
+          if (e.target.value === "left") this._config.zoom_button = "left";
+          else delete this._config.zoom_button;
+          this._emit();
+        };
+      }
       q2(".f-perf").value = c0.performance || "auto";
       q2(".f-view").value = c0.view === "screen" ? "screen" : "full";
       q2(".f-view").onchange = (e) => {
