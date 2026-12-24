@@ -2439,7 +2439,8 @@ export const CSS = `
     font: inherit;
   }
   :host(.btnmain) .pk2 .dsp[data-pg="cells"] .pwr,
-  :host(.btnmain) .pk2 .dsp[data-pg="packs"] .pwr {
+  :host(.btnmain) .pk2 .dsp[data-pg="packs"] .pwr,
+  :host(.btnmain) .pk2 .dsp[data-pg="settings"] .pwr {
     display: none;
   }
   .dpopbk {
