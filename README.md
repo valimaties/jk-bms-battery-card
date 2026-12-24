@@ -24,7 +24,11 @@ Balancing: the highest cell gives to the lowest one and the two are joined by a 
 - **Larger enlarged screen**: the help text under it is gone.
 - **SETTING page**: the values in the open lists grow with the screen.
 
-<p align="center"><img src="docs/screen-settings.png" alt="The SETTING page of the screen, with the screen version v1 or v2" width="440"></p>
+<p align="center">
+  <img src="docs/screen-v2.jpg" alt="The main page of the screen, version 2" width="48%">
+  &nbsp;
+  <img src="docs/screen-settings.png" alt="The SETTING page of the screen, with the screen version v1 or v2" width="48%">
+</p>
 
 </details>
 
