@@ -26,7 +26,7 @@ export function packOverlay(grouped, name) {
   </div>
   </div>`;
 }
-export function packSvg(n, id, np = 1, layout = "top-left", rows = 2, nt = 0, screenOnly = false) {
+export function packSvg(n, id, np = 1, layout = "top-left", rows = 2, nt = 0, screenOnly = false, slim = false) {
   const { W, H, wh } = PK,
     per = rows === 1 ? n : Math.ceil(n / 2), // rows = 1: all the cells in one row (8 cells), centred on the BMS
     xl = 236,
@@ -435,16 +435,21 @@ export function packSvg(n, id, np = 1, layout = "top-left", rows = 2, nt = 0, sc
       <label><span data-tr="scr_st_name|">${tt("scr_st_name")}</span><input data-s="name" type="text"></label>
       <label><span data-tr="scr_st_cells|">${tt("scr_st_cells")}</span><select data-s="cells"><option value="16">16</option><option value="8">8</option></select></label>
       <label data-s-row="rows"><span data-tr="scr_st_rows|">${tt("scr_st_rows")}</span><select data-s="rows"><option value="2">${tt("ed_rows_2")}</option><option value="1">${tt("ed_rows_1")}</option></select></label>
+      <label><span data-tr="scr_st_ver|">${tt("scr_st_ver")}</span><select data-s="sver"><option value="1">v1</option><option value="2">v2</option></select></label>
       <label class="stgc"><input data-s="btn" type="checkbox"><span data-tr="scr_st_btn|">${tt("scr_st_btn")}</span></label>
       <label class="stgc" data-s-row="cells2"><input data-s="cells2" type="checkbox"><span data-tr="scr_st_cells2|">${tt("scr_st_cells2")}</span></label>
       <div class="stgb"><button data-s="save" type="button" data-tr="scr_st_save|">${tt("scr_st_save")}</button><span class="stgm" data-s="msg"></span></div>
     </div>
   </foreignObject>`;
-  const dsp = `<g class="dsp" data-d="dsp" transform="translate(-246 44) scale(.4)">
+  // frame of the display: v1 is the wide one of the product photo, v2 (slim) has the left, right and top borders cut in half, a lower bottom band and a smaller button in it
+  const fr = slim ? 'x="45" y="47" width="523" height="352"' : 'x="1.5" y="1.5" width="607" height="420"';
+  // next to the battery both versions take the same room, so the narrower frame of v2 means a larger display
+  const place = slim ? ' transform="translate(-266.3 27.3) scale(.4644)"' : ' transform="translate(-246 44) scale(.4)"';
+  const dsp = `<g class="dsp" data-d="dsp"${place}>
     <title>${tt("screen_tip")}</title><clipPath id="dc${id}">
-      <rect x="1.5" y="1.5" width="607" height="420" rx="34.5"/>
+      <rect ${fr} rx="34.5"/>
     </clipPath>
-  <rect x="1.5" y="1.5" width="607" height="420" rx="34.5" fill="#0b0c0e" stroke="#30343a" stroke-width="3"/>
+  <rect ${fr} rx="34.5" fill="#0b0c0e" stroke="#30343a" stroke-width="3"/>
   <rect class="scr" x="90" y="92" width="433" height="243" fill="#0a0c0e"/>
   <g class="dsc" transform="translate(90 92)" font-family="Roboto,Arial,sans-serif">
     <g class="pg pg-group">
@@ -470,7 +475,7 @@ export function packSvg(n, id, np = 1, layout = "top-left", rows = 2, nt = 0, sc
     <g class="pg pg-cells">${cellsPage}</g>
     <g class="pg pg-settings">${settingsPage}</g>
     </g>
-  <g class="pwr">
+  <g class="pwr"${slim ? ' transform="translate(305 367) scale(.74) translate(-305 -379)"' : ""}>
     <title>${tt("pwr_tip")}</title>
     <defs><linearGradient id="pm${id}" x1="0" y1="0" x2="1" y2="1">
         <stop offset="0" stop-color="#f4f6f8"/>
@@ -518,7 +523,7 @@ export function packSvg(n, id, np = 1, layout = "top-left", rows = 2, nt = 0, sc
     <stop offset="1" stop-color="#fff" stop-opacity=".005"/>
   </linearGradient>`;
   if (screenOnly)
-    return `<svg class="dpsvg" viewBox="0 0 610 423"><defs>${gg}</defs>${dsp.replace(' transform="translate(-246 44) scale(.4)"', "")}<text class="scrname" x="305" y="62" text-anchor="middle" font-size="24" letter-spacing="1.2" fill="#69727d" font-family="Roboto,Arial,sans-serif"></text></svg>`;
+    return `<svg class="dpsvg" viewBox="${slim ? "43.5 45.5 526 355" : "0 0 610 423"}"><defs>${gg}</defs>${dsp.replace(place, "")}<text class="scrname" x="${slim ? 306.5 : 305}" y="${slim ? 77 : 62}" text-anchor="middle" font-size="${slim ? 22 : 24}" letter-spacing="1.2" fill="#69727d" font-family="Roboto,Arial,sans-serif"></text></svg>`;
   const defs =
     gg +
     `<filter id="sh${id}" x="-20%" y="-20%" width="140%" height="140%">

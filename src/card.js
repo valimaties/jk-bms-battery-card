@@ -199,6 +199,10 @@ export class JkBatteryCard extends HTMLElement {
     const host = bk.querySelector(".dp") || (bk.classList.contains("scrmini") ? bk : null);
     if (host) host.appendChild(m);
   }
+  // screen version 2: the display with the narrow frame
+  _slim() {
+    return this._cfg.screen_version === 2;
+  }
   _rebuild() {
     // rebuild the card (new language); an open enlarged screen is opened again
     const pi = this._pop ? this._pop.i : -1;
@@ -284,6 +288,7 @@ export class JkBatteryCard extends HTMLElement {
     this._closePack(true);
     this.classList.toggle("noglare", c.glare === false);
     this.classList.toggle("nores", c.cell_resistance === false);
+    this.classList.toggle("zoomleft", c.zoom_button === "left");
     this.classList.toggle("btnmain", c.button_all_pages === false);
     this.classList.toggle("lite", this._isLite());
     this._dsig = null;
@@ -595,7 +600,7 @@ export class JkBatteryCard extends HTMLElement {
         if (s0 && s0._n !== sg0) {
           s0._n = sg0;
           s0.innerHTML =
-            packSvg(n, i, grp ? grp.order.length : 1, lay, rw, this._tOf(bcfg)) +
+            packSvg(n, i, grp ? grp.order.length : 1, lay, rw, this._tOf(bcfg), false, this._slim()) +
             packOverlay(!!grp, bcfg.name || "");
           this._elInit(s0);
           s0.querySelectorAll("[data-mw]").forEach(fitLabel);
@@ -656,7 +661,7 @@ export class JkBatteryCard extends HTMLElement {
       if (strip._n !== sig) {
         strip._n = sig;
         strip.innerHTML =
-          packSvg(n, i, grp ? grp.order.length : 1, lay, rw, this._tOf(bcfg)) +
+          packSvg(n, i, grp ? grp.order.length : 1, lay, rw, this._tOf(bcfg), false, this._slim()) +
           packOverlay(!!grp, bcfg.name || "");
         this._elInit(strip);
         strip.querySelectorAll("[data-mw]").forEach(fitLabel);
@@ -1068,7 +1073,7 @@ export class JkBatteryCard extends HTMLElement {
           sg = n + "/" + (grp ? grp.order.length : 1) + "/" + this._tOf(bcfg) + "/" + page + "/" + si + "/" + two;
         if (strip._n !== sg) {
           strip._n = sg;
-          strip.innerHTML = packSvg(n, i * 2 + si, grp ? grp.order.length : 1, "top-left", 2, this._tOf(bcfg), true);
+          strip.innerHTML = packSvg(n, i * 2 + si, grp ? grp.order.length : 1, "top-left", 2, this._tOf(bcfg), true, this._slim());
           const svg = strip.querySelector("svg");
           svg.querySelectorAll("title").forEach((t) => !t.closest(".pwr") && t.remove());
           svg.querySelectorAll("clipPath rect, .dsp > rect:first-of-type").forEach((e) => {
@@ -1154,6 +1159,16 @@ export class JkBatteryCard extends HTMLElement {
       v[k] = s.type === "checkbox" ? s.checked : k === "name" || k === "view" ? s.value : +s.value;
       this.shadowRoot.querySelectorAll(".dsp").forEach((d) => this._stgFill(d));
     };
+    // the open list of a select is drawn by the browser outside the scaled drawing: give its values the size the rest of the page has
+    const size = (e) => {
+      const s = e.target.closest && e.target.closest(".stg select");
+      const scr = s && s.closest(".dsp").querySelector(".scr");
+      if (!scr) return;
+      const px = Math.max(14, Math.round((12 * scr.getBoundingClientRect().width) / 433)) + "px";
+      s.querySelectorAll("option").forEach((o) => (o.style.fontSize = px));
+    };
+    root.addEventListener("pointerdown", size);
+    root.addEventListener("focusin", size);
     root.addEventListener("input", on);
     root.addEventListener("change", on);
     root.addEventListener("click", (e) => {
@@ -1187,6 +1202,7 @@ export class JkBatteryCard extends HTMLElement {
     set("name", v("name", bc.name || ""));
     set("cells", cells);
     set("rows", v("rows", bc.rows === 1 ? 1 : 2));
+    set("sver", v("sver", raw.screen_version === 2 ? 2 : 1));
     set("btn", v("btn", raw.button_all_pages !== false));
     set("cells2", v("cells2", !!raw.screen_cells));
     f.querySelector('[data-s-row="cells2"]').style.display = view === "screen" ? "" : "none";
@@ -1230,6 +1246,10 @@ export class JkBatteryCard extends HTMLElement {
     else if ("cells2" in p) {
       if (p.cells2) next.screen_cells = true;
       else delete next.screen_cells;
+    }
+    if ("sver" in p) {
+      if (p.sver === 2) next.screen_version = 2;
+      else delete next.screen_version;
     }
     if ("btn" in p) {
       if (p.btn) delete next.button_all_pages;
@@ -1617,10 +1637,9 @@ export class JkBatteryCard extends HTMLElement {
     const src = strip.querySelector(".dsp"),
       bk = html(
         `<div class="dpopbk"><button class="dpx" title="${tt("close")}">✕</button>
-          <div class="pk2 dp">
-            <svg class="dpsvg" viewBox="0 0 610 423">
+          <div class="pk2 dp${this._slim() ? " slim" : ""}">
+            <svg class="dpsvg" viewBox="${this._slim() ? "43.5 45.5 526 355" : "0 0 610 423"}">
             </svg>
-            <div class="dph">${tt("popup_hint")}</div>
           </div>
         </div>`,
       );

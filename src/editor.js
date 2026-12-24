@@ -595,6 +595,22 @@ export class JkBatteryCardEditor extends HTMLElement {
     </label>`)
         : ""
     }
+    <label class="fld"><span>${tt("scr_st_ver")}</span>
+      <select class="f-sver">
+        <option value="1">${tt("sver_1")}</option>
+        <option value="2">${tt("sver_2")}</option>
+      </select>
+    </label>
+${
+      c0.view === "screen"
+        ? ""
+        : `    <label class="fld"><span>${tt("lbl_zoompos")}</span>
+      <select class="f-zoompos">
+        <option value="right">${tt("pos_right")}</option>
+        <option value="left">${tt("pos_left")}</option>
+      </select>
+    </label>`
+    }
     <label class="fld"><span>${tt("lbl_perf")}</span>
       <select class="f-perf">
         <option value="auto">${tt("perf_auto")}</option>
@@ -621,6 +637,20 @@ export class JkBatteryCardEditor extends HTMLElement {
       else this._config.cell_resistance = false;
       this._emit();
     };
+    q2(".f-sver").value = c0.screen_version === 2 ? "2" : "1";
+    q2(".f-sver").onchange = (e) => {
+      if (e.target.value === "2") this._config.screen_version = 2;
+      else delete this._config.screen_version;
+      this._emit();
+    };
+    if (q2(".f-zoompos")) {
+      q2(".f-zoompos").value = c0.zoom_button === "left" ? "left" : "right";
+      q2(".f-zoompos").onchange = (e) => {
+        if (e.target.value === "left") this._config.zoom_button = "left";
+        else delete this._config.zoom_button;
+        this._emit();
+      };
+    }
     q2(".f-perf").value = c0.performance || "auto";
     q2(".f-view").value = c0.view === "screen" ? "screen" : "full";
     q2(".f-view").onchange = (e) => {

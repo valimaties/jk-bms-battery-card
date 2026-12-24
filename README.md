@@ -17,7 +17,21 @@ Balancing: the highest cell gives to the lowest one and the two are joined by a 
 ## What's new
 
 <details name="whatsnew" open>
-<summary><b>Latest: 1.0.5</b></summary>
+<summary><b>Latest: 1.0.6</b></summary>
+
+- **Screen version 2**: a narrower frame around the JK screen, with a lower bottom band and a smaller button, so the display is larger. Pick it on the SETTING page of the screen, in the card editor or with `screen_version: 2`. Version 1 stays the default.
+- **Zoom button on the left or on the right**: `zoom_button: left` (also in the editor).
+- **Larger enlarged screen**: the help text under it is gone.
+- **SETTING page**: the values in the open lists grow with the screen.
+
+<p align="center"><img src="docs/screen-settings.png" alt="The SETTING page of the screen, with the screen version v1 or v2" width="440"></p>
+
+</details>
+
+<details name="whatsnew">
+<summary><b>Older versions</b></summary>
+
+### 1.0.5
 
 - **No name, no label**: a battery without a display name shows no name (the group list and the messages still use its entity name).
 - **Victron, consumed since full**: a new tile for the `consumed_amphours` sensor (the Ah taken out since the last full charge), next to *Total consumed*.
@@ -27,11 +41,6 @@ Balancing: the highest cell gives to the lowest one and the two are joined by a 
 - **iPhone**: the dashboard should no longer jump back up while you scroll below the battery cards (the card keeps its height while it refreshes).
 - **Magnifier button** moved to the top right, so the battery name and the state badge start at the left edge; the badge no longer reaches the BMS screen.
 - **`cell_resistance: false`** hides the cell resistances (also a checkbox in the card editor).
-
-</details>
-
-<details name="whatsnew">
-<summary><b>Older versions</b></summary>
 
 ### 1.0.4
 
@@ -141,6 +150,8 @@ batteries:
 | `screen_cells` | `false` | With `view: screen`: also draws the cells screen under the main screen (one card instead of two); the PACKS page is then switched off |
 | `button_all_pages` | `true` | `false` draws the round display button only on the main page of the screen (not on the cells page) |
 | `cell_resistance` | `true` | `false` hides the cell resistances, on the battery drawing and in the cell tooltip |
+| `screen_version` | `1` | `2` draws the JK screen with a narrower frame (left, right and top), so the display is larger. Also in the editor and on the SETTING page of the screen. |
+| `zoom_button` | `right` | `left` puts the zoom button in the left corner of the battery card. |
 | `glare` | `true` | Light reflection on the BMS screen |
 | `language` | `auto` | `auto` (Home Assistant language) or `en` `fr` `de` `it` `es` `ro` |
 | `performance` | `auto` | `auto` (light on touch / weak devices), `full`, `lite` |
@@ -173,9 +184,13 @@ batteries:
 
 <p align="center"><img src="docs/screen-only.png" alt="Screen-only mode: the main screen and the cells screen" width="440"></p>
 
+The **SETTING** page of the screen changes the display mode, the battery name, the number of cells and the screen version, and saves them in the dashboard:
+
+<p align="center"><img src="docs/screen-settings.png" alt="The SETTING page of the screen, with the screen version v1 or v2" width="440"></p>
+
 - With `screen_cells` the **PACKS page is off** (the tab is greyed out and the back arrow of the cells page is hidden): every battery has its own two screens. With a master / slave group a selector above the screens chooses the pack.
 - The round button still switches the display on and off; its tooltip says what a click will do. `button_all_pages: false` draws it only on the main screen.
-- The **SETTING** tab opens a page with the display mode (full card / screen only), the name of the battery, the number of cells, the cell layout (8 cells, full card), the button option and the cells screen under the main one. **Save to dashboard** asks for a second click and then writes the change into the dashboard configuration: it needs a dashboard edited in the user interface (not YAML mode) and an administrator account; otherwise use the card editor. The name and the cells can only be saved for a battery that is written in the card (not an auto-detected one).
+- The **SETTING** tab opens a page with the display mode (full card / screen only), the name of the battery, the number of cells, the cell layout (8 cells, full card), the screen version, the button option and the cells screen under the main one. **Save to dashboard** asks for a second click and then writes the change into the dashboard configuration: it needs a dashboard edited in the user interface (not YAML mode) and an administrator account; otherwise use the card editor. The name and the cells can only be saved for a battery that is written in the card (not an auto-detected one).
 
 #### Layout in a sections dashboard
 
