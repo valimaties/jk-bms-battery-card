@@ -2439,7 +2439,8 @@ export const CSS = `
     font: inherit;
   }
   :host(.btnmain) .pk2 .dsp[data-pg="cells"] .pwr,
-  :host(.btnmain) .pk2 .dsp[data-pg="packs"] .pwr {
+  :host(.btnmain) .pk2 .dsp[data-pg="packs"] .pwr,
+  :host(.btnmain) .pk2 .dsp[data-pg="settings"] .pwr {
     display: none;
   }
   .dpopbk {
@@ -2454,13 +2455,18 @@ export const CSS = `
     box-sizing: border-box;
   }
   .dpopbk .dp {
-    /* never wider than what fits in the height too (a phone in landscape): the screen is 610 x 423, plus the hint under it */
-    width: min(94vw, 980px, calc((100vh - 72px) * 1.44));
-    width: min(94vw, 980px, calc((100dvh - 72px) * 1.44));
+    /* never wider than what fits in the height too (a phone in landscape): the screen is 610 x 423 */
+    width: min(94vw, 980px, calc((100vh - 32px) * 1.44));
+    width: min(94vw, 980px, calc((100dvh - 32px) * 1.44));
     background: none;
     border: 0;
     padding: 0;
     container-type: normal;
+  }
+  /* screen version 2 (narrow frame): 526 x 355 */
+  .dpopbk .dp.slim {
+    width: min(94vw, 980px, calc((100vh - 32px) * 1.482));
+    width: min(94vw, 980px, calc((100dvh - 32px) * 1.482));
   }
   .dpsvg {
     width: 100%;
@@ -2481,12 +2487,6 @@ export const CSS = `
     fill: #000;
     stroke: #3a3f46;
     stroke-width: 1.1;
-  }
-  .dph {
-    margin-top: 12px;
-    text-align: center;
-    font-size: 12px;
-    color: #9aa4ae;
   }
   :host(.lite) .pk2 .wave {
     animation: none;
@@ -2561,6 +2561,19 @@ export const CSS = `
     display: flex;
     align-items: center;
     justify-content: center;
+  }
+  /* zoom button on the left (option zoom_button): the name and the badge of the battery move aside for it */
+  :host(.zoomleft) .zoom {
+    right: auto;
+    left: -10px;
+  }
+  :host(.zoomleft) .pkw .ov .hd2 {
+    left: 24px;
+  }
+  @container pkw (max-width:699px) {
+    :host(.zoomleft) .pkw .ov .hd2 {
+      margin: 0 4px 0 24px;
+    }
   }
   .zoom:hover {
     background: rgba(127, 127, 127, 0.32);
